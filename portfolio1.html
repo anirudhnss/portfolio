@@ -1,781 +1,1750 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nemani Anirudh | Embedded Systems & FPGA Engineer</title>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #050a0e;
-  --bg2: #080f15;
-  --bg3: #0c1820;
-  --bg4: #101f2d;
-  --green: #00ff88;
-  --cyan: #00e5ff;
-  --yellow: #ffe600;
-  --text: #dff0f8;
-  --text2: #6a90aa;
-  --text3: #2e4d60;
-  --border: #132435;
-  --mono: 'Share Tech Mono', monospace;
-  --disp: 'Rajdhani', sans-serif;
-  --body: 'Exo 2', sans-serif;
-}
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--body);
-  font-size: 15px;
-  line-height: 1.75;
-  overflow-x: hidden;
-  cursor: none;
-}
-::-webkit-scrollbar { width: 3px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--green); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemani Anirudh | Embedded Systems & Electronics Engineer</title>
+  <meta name="description" content="Portfolio of Nemani Anirudh, a final-year ECE student in Hyderabad working on embedded firmware, sensor integration, PCB design and FPGA projects." />
+  <meta name="author" content="Nemani Anirudh" />
+  <meta name="theme-color" content="#071b18" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='12' y='12' width='40' height='40' rx='6' fill='%23101513' stroke='%23d5793b' stroke-width='3'/%3E%3Cg stroke='%23d5793b' stroke-width='3'%3E%3Cpath d='M20 12V4M32 12V4M44 12V4M20 60v-8M32 60v-8M44 60v-8M12 20H4M12 32H4M12 44H4M60 20h-8M60 32h-8M60 44h-8'/%3E%3C/g%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='monospace' font-size='16' font-weight='700' fill='%23ffc857'%3ENA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" / media="print" onload="this.media='all'">
 
-/* ── CURSOR ── */
-#cur { position:fixed; width:10px; height:10px; background:var(--green); border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); box-shadow:0 0 12px var(--green),0 0 30px rgba(0,255,136,.35); transition:width .15s,height .15s; }
-#cur2 { position:fixed; width:34px; height:34px; border:1px solid rgba(0,255,136,.45); border-radius:50%; pointer-events:none; z-index:99998; transform:translate(-50%,-50%); transition:left .12s ease,top .12s ease,width .2s,height .2s; }
-.big #cur { width:18px; height:18px; }
-.big #cur2 { width:48px; height:48px; }
+  <style>
+    :root {
+      --board: #071b18;
+      --board-2: #0b2722;
+      --board-3: #10352d;
+      --panel: rgba(11, 39, 34, 0.88);
+      --ceramic: #f0e6cf;
+      --ceramic-soft: #c8c0ad;
+      --copper: #d5793b;
+      --copper-light: #f3a668;
+      --signal: #ffc857;
+      --mint: #70d6a8;
+      --danger: #ff6b58;
+      --line: rgba(240, 230, 207, 0.12);
+      --line-strong: rgba(213, 121, 59, 0.46);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+      --radius: 22px;
+      --max-width: 1220px;
+      --mono: "IBM Plex Mono", monospace;
+    }
 
-/* ── LOADER ── */
-#loader { position:fixed; inset:0; background:var(--bg); z-index:99990; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.2rem; transition:opacity .5s,visibility .5s; }
-#loader.off { opacity:0; visibility:hidden; }
-.ld-title { font-family:var(--mono); font-size:12px; color:var(--green); letter-spacing:4px; }
-.ld-bar { width:220px; height:2px; background:var(--border); position:relative; overflow:hidden; }
-.ld-fill { height:100%; background:var(--green); box-shadow:0 0 8px var(--green); transition:width 1.8s ease; }
-.ld-msg { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:2px; height:14px; }
+    body.theme-amber {
+      --board: #1a1208;
+      --board-2: #241a0c;
+      --board-3: #2f2210;
+      --panel: rgba(36, 26, 12, 0.9);
+      --ceramic: #f6e9d2;
+      --ceramic-soft: #cdbb9a;
+      --copper: #c9663a;
+      --copper-light: #f09a63;
+      --signal: #ffb21f;
+      --mint: #ffd36a;
+      --line: rgba(246, 233, 210, 0.12);
+      --line-strong: rgba(255, 178, 31, 0.4);
+    }
 
-/* ── NAV ── */
-nav {
-  position:fixed; top:0; left:0; right:0; z-index:1000;
-  height:62px; padding:0 6%;
-  display:flex; align-items:center; justify-content:space-between;
-  background:rgba(5,10,14,.88); backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);
-  transition:border-color .3s;
-}
-nav.lit { border-color:rgba(0,255,136,.18); }
-.logo { font-family:var(--mono); font-size:13px; color:var(--green); letter-spacing:2px; }
-.logo em { color:var(--text3); font-style:normal; }
-.nav-links { display:flex; gap:2rem; list-style:none; }
-.nav-links a {
-  font-family:var(--disp); font-size:12px; font-weight:600;
-  letter-spacing:2px; text-transform:uppercase;
-  color:var(--text2); text-decoration:none;
-  position:relative; transition:color .3s;
-}
-.nav-links a::after { content:''; position:absolute; bottom:-3px; left:0; right:0; height:1px; background:var(--green); transform:scaleX(0); transition:transform .3s; }
-.nav-links a:hover,.nav-links a.on { color:var(--green); }
-.nav-links a:hover::after,.nav-links a.on::after { transform:scaleX(1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 94px; }
 
-/* ── HERO ── */
-#hero {
-  min-height:100vh; position:relative; overflow:hidden;
-  display:flex; align-items:center; padding:80px 6% 0;
-}
-#cbg { position:absolute; inset:0; opacity:.13; }
-.grid-bg {
-  position:absolute; inset:0;
-  background-image:linear-gradient(rgba(0,255,136,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,255,136,.025) 1px,transparent 1px);
-  background-size:55px 55px;
-}
-.scan { position:absolute; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.04) 2px,rgba(0,0,0,.04) 4px); z-index:1; pointer-events:none; }
-.hero-wrap { position:relative; z-index:2; display:grid; grid-template-columns:1fr 360px; gap:4rem; align-items:center; max-width:1180px; width:100%; margin:0 auto; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(213, 121, 59, 0.11), transparent 25rem),
+        radial-gradient(circle at 88% 20%, rgba(112, 214, 168, 0.07), transparent 28rem),
+        var(--board);
+      color: var(--ceramic);
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.65;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+    body.menu-open, body.booting { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    ::selection { background: var(--signal); color: var(--board); }
 
-.htag { font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:4px; text-transform:uppercase; margin-bottom:.75rem; opacity:0; animation:fu .6s .2s forwards; }
-.hname { font-family:var(--disp); font-size:clamp(2.4rem,5vw,4rem); font-weight:700; line-height:1.05; margin-bottom:.4rem; opacity:0; animation:fu .6s .4s forwards; }
-.hname .g { color:var(--green); text-shadow:0 0 35px rgba(0,255,136,.4); }
-.htitle { font-family:var(--mono); font-size:13px; color:var(--cyan); margin-bottom:1.4rem; opacity:0; animation:fu .6s .6s forwards; }
-.hhl {
-  display:inline-block; font-family:var(--mono); font-size:11px;
-  color:var(--cyan); border:1px solid rgba(0,229,255,.2);
-  background:rgba(0,229,255,.04); padding:6px 14px;
-  margin-bottom:1.6rem; letter-spacing:.5px; line-height:1.6;
-  opacity:0; animation:fu .6s .7s forwards;
-}
-.htag2 { font-size:16px; color:var(--text2); max-width:520px; margin-bottom:2.2rem; line-height:1.9; opacity:0; animation:fu .6s .8s forwards; }
-.htag2 strong { color:var(--text); }
-.hbtns { display:flex; gap:1rem; flex-wrap:wrap; opacity:0; animation:fu .6s 1s forwards; }
+    .skip-link {
+      position: fixed; top: -100px; left: 20px; z-index: 9999;
+      padding: 10px 16px; border-radius: 8px;
+      background: var(--signal); color: var(--board); font-weight: 700;
+    }
+    .skip-link:focus { top: 18px; }
 
-.btn-g {
-  display:inline-flex; align-items:center; gap:8px;
-  padding:11px 26px; background:var(--green); color:#000;
-  font-family:var(--disp); font-size:13px; font-weight:700;
-  letter-spacing:2px; text-transform:uppercase; text-decoration:none; border:none;
-  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
-  transition:background .25s,transform .2s,box-shadow .25s; cursor:none;
-}
-.btn-g:hover { background:var(--cyan); box-shadow:0 0 28px rgba(0,229,255,.4); transform:translateY(-2px); }
-.btn-o {
-  display:inline-flex; align-items:center; gap:8px;
-  padding:10px 26px; background:transparent; color:var(--green);
-  font-family:var(--disp); font-size:13px; font-weight:700;
-  letter-spacing:2px; text-transform:uppercase; text-decoration:none;
-  border:1px solid var(--green);
-  clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
-  transition:background .25s,box-shadow .25s,transform .2s; cursor:none;
-}
-.btn-o:hover { background:rgba(0,255,136,.08); box-shadow:0 0 20px rgba(0,255,136,.2); transform:translateY(-2px); }
+    .site-shell { position: relative; isolation: isolate; overflow: hidden; }
+    .site-shell::before {
+      position: fixed; inset: 0; z-index: -5; pointer-events: none; content: "";
+      opacity: 0.38;
+      background-image:
+        linear-gradient(rgba(240, 230, 207, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240, 230, 207, 0.025) 1px, transparent 1px),
+        radial-gradient(circle, rgba(213, 121, 59, 0.08) 1px, transparent 1.6px);
+      background-size: 32px 32px, 32px 32px, 16px 16px;
+      mask-image: linear-gradient(to bottom, black, transparent 95%);
+    }
+    .probe-glow {
+      position: fixed; top: 0; left: 0; z-index: -4; width: 260px; height: 260px;
+      pointer-events: none; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 200, 87, 0.12), transparent 65%);
+      transform: translate(-50%, -50%); opacity: 0; transition: opacity 0.4s ease;
+    }
 
-/* AVATAR */
-.hvis { position:relative; display:flex; align-items:center; justify-content:center; opacity:0; animation:fi 1s .5s forwards; }
-.aring { position:relative; width:290px; height:290px; }
-.aring::before { content:''; position:absolute; inset:-8px; border-radius:50%; border:2px solid transparent; border-top-color:var(--green); border-right-color:var(--cyan); animation:spin 4s linear infinite; }
-.aring::after { content:''; position:absolute; inset:-18px; border-radius:50%; border:1px solid transparent; border-bottom-color:rgba(0,255,136,.25); border-left-color:rgba(0,229,255,.25); animation:spin 8s linear infinite reverse; }
-.ain { width:100%; height:100%; border-radius:50%; background:linear-gradient(135deg,#0c2535,#091828); border:2px solid rgba(0,255,136,.25); display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.aini { font-family:var(--disp); font-size:4.8rem; font-weight:700; color:var(--green); text-shadow:0 0 40px rgba(0,255,136,.6); letter-spacing:4px; }
-.aglow { position:absolute; inset:-50px; border-radius:50%; background:radial-gradient(circle,rgba(0,255,136,.07) 0%,transparent 70%); pointer-events:none; }
-.chip { position:absolute; font-family:var(--mono); font-size:10px; color:var(--green); background:rgba(0,255,136,.05); border:1px solid rgba(0,255,136,.18); padding:4px 9px; white-space:nowrap; animation:fc 3s ease-in-out infinite; }
-.chip:nth-child(1){top:8%;right:-8%;animation-delay:0s}
-.chip:nth-child(2){top:36%;right:-16%;animation-delay:.4s}
-.chip:nth-child(3){bottom:22%;right:-6%;animation-delay:.9s}
-.chip:nth-child(4){top:18%;left:-12%;animation-delay:1.3s}
-.chip:nth-child(5){bottom:18%;left:-14%;animation-delay:.6s}
-.chip:nth-child(6){bottom:5%;right:-10%;animation-delay:1.7s}
+    .container { width: min(calc(100% - 40px), var(--max-width)); margin-inline: auto; }
+    .mono { font-family: var(--mono); }
+    .section { position: relative; padding: 104px 0; }
+    .section-board { border-block: 1px solid var(--line); background: var(--board-2); }
 
-/* WAVEFORM */
-.wave-wrap { position:absolute; bottom:0; left:0; right:0; height:72px; opacity:.12; pointer-events:none; }
+    .silk {
+      position: absolute; color: rgba(213, 121, 59, 0.3);
+      font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.12em; pointer-events: none;
+    }
+    .silk.tl { top: 18px; left: 22px; }
+    .silk.br { right: 22px; bottom: 18px; }
+    .silk::before {
+      display: inline-block; width: 7px; height: 7px; margin-right: 7px; vertical-align: middle;
+      border: 1.5px solid rgba(213, 121, 59, 0.45); border-radius: 50%; content: "";
+    }
 
-/* ── SECTIONS ── */
-.sec { padding:90px 6%; max-width:1180px; margin:0 auto; }
-.sec-wrap { border-top:1px solid var(--border); }
-.slabel { font-family:var(--mono); font-size:11px; color:var(--green); letter-spacing:4px; text-transform:uppercase; margin-bottom:.4rem; }
-.stitle { font-family:var(--disp); font-size:clamp(1.7rem,3vw,2.6rem); font-weight:700; color:var(--text); position:relative; display:inline-block; margin-bottom:2.8rem; }
-.stitle::after { content:''; position:absolute; bottom:-8px; left:0; width:52px; height:2px; background:var(--green); box-shadow:0 0 10px var(--green); }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 17px;
+      color: var(--copper-light); font-family: var(--mono);
+      font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .section-label::before { width: 26px; height: 1px; background: var(--copper); content: ""; }
+    .section-heading { max-width: 850px; margin-bottom: 48px; }
+    .section-heading h2 { font-size: clamp(2.2rem, 5.2vw, 4.3rem); line-height: 1.04; letter-spacing: -0.055em; }
+    .section-heading p { max-width: 680px; margin-top: 18px; color: var(--ceramic-soft); font-size: 1.02rem; }
+    .accent { color: var(--signal); }
+    .copper { color: var(--copper-light); }
 
-/* REVEAL */
-.rv { opacity:0; transform:translateY(28px); transition:opacity .7s,transform .7s; }
-.rv.show { opacity:1; transform:none; }
+    .card {
+      position: relative;
+      border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 45%), var(--panel);
+      box-shadow: var(--shadow); backdrop-filter: blur(15px);
+    }
+    .card.vias::before, .card.vias::after {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%; content: "";
+      border: 2px solid var(--copper); background: var(--board);
+    }
+    .card.vias::before { top: 12px; left: 12px; }
+    .card.vias::after { right: 12px; bottom: 12px; }
 
-/* ── ABOUT ── */
-.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:start; }
-.about-text p { color:var(--text2); margin-bottom:1rem; line-height:1.9; }
-.about-text p strong { color:var(--text); }
-.stats { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-.scard {
-  background:var(--bg3); border:1px solid var(--border); padding:1.5rem;
-  position:relative; overflow:hidden; transition:border-color .3s,transform .3s;
-}
-.scard::before { content:''; position:absolute; top:0; left:0; width:3px; height:100%; background:var(--green); }
-.scard:hover { border-color:rgba(0,255,136,.25); transform:translateY(-3px); }
-.snum { font-family:var(--disp); font-size:2.1rem; font-weight:700; color:var(--green); text-shadow:0 0 18px rgba(0,255,136,.4); }
-.slbl { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+    .icon { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
+    .small-icon { width: 17px; height: 17px; }
 
-/* ── EDUCATION ── */
-.edu-list { display:flex; flex-direction:column; gap:1.2rem; }
-.ecard {
-  background:var(--bg3); border:1px solid var(--border);
-  padding:1.6rem 2rem; display:grid; grid-template-columns:48px 1fr auto;
-  gap:1.4rem; align-items:center; position:relative; overflow:hidden;
-  transition:border-color .3s,transform .3s;
-}
-.ecard::after { content:''; position:absolute; bottom:0; left:0; right:0; height:1px; background:linear-gradient(90deg,var(--green),transparent); transform:scaleX(0); transform-origin:left; transition:transform .4s; }
-.ecard:hover { border-color:rgba(0,255,136,.22); transform:translateX(4px); }
-.ecard:hover::after { transform:scaleX(1); }
-.eico { width:48px; height:48px; background:rgba(0,255,136,.07); border:1px solid rgba(0,255,136,.18); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0; }
-.edeg { font-family:var(--disp); font-size:1.05rem; font-weight:600; color:var(--text); }
-.esch { font-size:.85rem; color:var(--text2); margin-top:2px; }
-.escore { font-family:var(--disp); font-size:1.3rem; font-weight:700; color:var(--cyan); text-align:right; }
-.eyr { font-family:var(--mono); font-size:11px; color:var(--text3); text-align:right; margin-top:2px; }
+    .boot {
+      position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center;
+      background: #04110e; color: var(--mint); font-family: var(--mono);
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .boot.hidden { opacity: 0; visibility: hidden; }
+    .boot-inner { width: min(560px, 90vw); }
+    .boot-title { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; color: var(--signal); font-size: 0.8rem; letter-spacing: 0.12em; }
+    .boot-log { min-height: 150px; font-size: 0.8rem; line-height: 1.9; }
+    .boot-log div { opacity: 0; transform: translateX(-8px); animation: boot-line 0.3s ease forwards; }
+    .boot-log .ok { color: var(--mint); }
+    .boot-log .tag { color: var(--ceramic-soft); }
+    @keyframes boot-line { to { opacity: 1; transform: translateX(0); } }
+    .boot-bar { height: 4px; margin-top: 18px; overflow: hidden; border-radius: 3px; background: rgba(112, 214, 168, 0.15); }
+    .boot-bar i { display: block; width: 0; height: 100%; background: var(--signal); transition: width 0.3s ease; }
+    .boot-skip {
+      margin-top: 18px; padding: 8px 14px; cursor: pointer;
+      border: 1px solid rgba(240, 230, 207, 0.3); border-radius: 7px;
+      background: transparent; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.7rem;
+    }
+    .boot-skip:hover { border-color: var(--signal); color: var(--signal); }
 
-/* ── SKILLS ── */
-.skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:1.2rem; }
-.skcol { background:var(--bg3); border:1px solid var(--border); padding:1.6rem; transition:border-color .3s; }
-.skcol:hover { border-color:rgba(0,255,136,.2); }
-.skchead { font-family:var(--mono); font-size:10px; color:var(--green); letter-spacing:3px; text-transform:uppercase; margin-bottom:.9rem; padding-bottom:.7rem; border-bottom:1px solid var(--border); }
-.tags { display:flex; flex-wrap:wrap; gap:7px; }
-.tag {
-  font-family:var(--mono); font-size:11px; padding:4px 11px;
-  border:1px solid var(--border); color:var(--text2); background:var(--bg2);
-  transition:border-color .3s,color .3s,background .3s,box-shadow .3s; cursor:default;
-}
-.tag:hover { border-color:var(--green); color:var(--green); background:rgba(0,255,136,.05); box-shadow:0 0 10px rgba(0,255,136,.12); }
+    .nav-wrap { position: fixed; top: 0; right: 0; left: 0; z-index: 1000; padding: 16px 0; transition: 0.25s ease; }
+    .nav-wrap.scrolled { padding: 10px 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--board) 88%, transparent); backdrop-filter: blur(20px); }
+    .navbar { display: flex; min-height: 58px; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-chip {
+      position: relative; display: grid; width: 42px; height: 42px; place-items: center;
+      border: 1px solid var(--copper); border-radius: 9px; background: var(--board-2);
+      color: var(--signal); font-family: var(--mono); font-size: 0.78rem;
+      box-shadow: 0 0 0 4px rgba(213, 121, 59, 0.06), 0 0 25px rgba(213, 121, 59, 0.12);
+    }
+    .brand-chip::before, .brand-chip::after { position: absolute; content: ""; }
+    .brand-chip::before { inset: -5px 8px; border-block: 2px dotted var(--copper); }
+    .brand-chip::after { inset: 8px -5px; border-inline: 2px dotted var(--copper); }
+    .brand-text strong { display: block; font-size: 0.92rem; line-height: 1.1; }
+    .brand-text small { display: block; margin-top: 3px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 3px; list-style: none; }
+    .nav-link { position: relative; display: inline-flex; padding: 9px 10px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.73rem; font-weight: 500; transition: 0.2s ease; }
+    .nav-link::before { margin-right: 5px; color: var(--copper); content: "/"; opacity: 0; transition: opacity 0.2s ease; }
+    .nav-link:hover, .nav-link.active { color: var(--signal); }
+    .nav-link:hover::before, .nav-link.active::before { opacity: 1; }
+    .nav-actions { display: flex; align-items: center; gap: 9px; }
 
-/* ── PROJECTS ── */
-.proj-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(330px,1fr)); gap:1.4rem; }
-.pcard {
-  background:var(--bg3); border:1px solid var(--border); padding:2rem;
-  position:relative; overflow:hidden; transition:border-color .4s,transform .4s;
-  display:flex; flex-direction:column;
-}
-.pcard::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--green),var(--cyan)); transform:scaleX(0); transition:transform .4s; }
-.pcard:hover { border-color:rgba(0,255,136,.28); transform:translateY(-6px); }
-.pcard:hover::before { transform:scaleX(1); }
-.pnum { font-family:var(--mono); font-size:10px; color:var(--text3); margin-bottom:.6rem; }
-.ptitle { font-family:var(--disp); font-size:1.15rem; font-weight:700; color:var(--text); margin-bottom:.2rem; line-height:1.3; }
-.pperiod { font-family:var(--mono); font-size:10px; color:var(--cyan); margin-bottom:.9rem; }
-.pdesc { font-size:13px; color:var(--text2); line-height:1.85; margin-bottom:1rem; }
-.phigh { list-style:none; margin-bottom:1rem; }
-.phigh li { font-size:13px; color:var(--text2); padding:3px 0 3px 15px; position:relative; }
-.phigh li::before { content:'›'; position:absolute; left:0; color:var(--green); }
-.ptechs { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
-.ptag { font-family:var(--mono); font-size:10px; padding:3px 9px; background:rgba(0,229,255,.05); border:1px solid rgba(0,229,255,.18); color:var(--cyan); }
+    .nav-resume, .button, .theme-toggle {
+      display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 17px; cursor: pointer; border-radius: 11px; font-size: 0.83rem; font-weight: 700;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-resume { border: 1px solid var(--copper); background: rgba(213, 121, 59, 0.08); color: var(--copper-light); }
+    .nav-resume:hover { background: var(--copper); color: var(--board); transform: translateY(-2px); }
+    .theme-toggle { width: 46px; padding: 0; border: 1px solid var(--line); background: var(--panel); color: var(--signal); }
+    .theme-toggle:hover { border-color: var(--signal); }
+    .menu-toggle { display: none; width: 44px; height: 44px; cursor: pointer; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--ceramic); }
 
-/* ── CERTS ── */
-.cert-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.2rem; }
-.certcard {
-  background:var(--bg3); border:1px solid var(--border); padding:1.5rem 1.75rem;
-  position:relative; overflow:hidden; transition:border-color .3s,transform .3s;
-}
-.certcard::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--yellow); }
-.certcard:hover { border-color:rgba(255,230,0,.25); transform:translateY(-3px); }
-.cname { font-family:var(--disp); font-size:1rem; font-weight:600; color:var(--text); margin-bottom:4px; }
-.cissuer { font-size:.85rem; color:var(--text2); }
-.cdate { font-family:var(--mono); font-size:10px; color:var(--yellow); margin-top:6px; }
+    .hero { position: relative; display: flex; min-height: 100vh; align-items: center; padding: 132px 0 55px; }
+    .hero-traces { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0.8; }
+    .trace-base { fill: none; stroke: rgba(213, 121, 59, 0.13); stroke-width: 1.4; }
+    .trace-pulse { fill: none; stroke: var(--copper-light); stroke-width: 2; stroke-dasharray: 8 210; stroke-linecap: round; filter: drop-shadow(0 0 5px rgba(255, 200, 87, 0.6)); animation: trace-flow 5s linear infinite; }
+    .trace-pulse.delay-1 { animation-delay: -1.3s; }
+    .trace-pulse.delay-2 { animation-delay: -2.7s; }
+    .trace-node { fill: var(--signal); filter: drop-shadow(0 0 7px rgba(255, 200, 87, 0.8)); animation: node-blink 2.4s ease-in-out infinite; }
+    @keyframes trace-flow { to { stroke-dashoffset: -218; } }
+    @keyframes node-blink { 50% { opacity: 0.3; } }
 
-/* ── EXPERIENCE ── */
-.tl { position:relative; padding-left:2rem; }
-.tl::before { content:''; position:absolute; left:0; top:0; bottom:0; width:1px; background:linear-gradient(to bottom,var(--green),transparent); }
-.tli { position:relative; margin-bottom:2.2rem; padding-left:2rem; }
-.tli::before { content:''; position:absolute; left:-2rem; top:8px; width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 12px var(--green); transform:translateX(-4.5px); }
-.tlcard { background:var(--bg3); border:1px solid var(--border); padding:1.6rem 1.9rem; transition:border-color .3s; }
-.tlcard:hover { border-color:rgba(0,255,136,.22); }
-.tlrole { font-family:var(--disp); font-size:1.1rem; font-weight:700; color:var(--text); }
-.tlco { font-size:.88rem; color:var(--cyan); margin:3px 0 2px; }
-.tlperiod { font-family:var(--mono); font-size:10px; color:var(--text3); letter-spacing:1px; margin-bottom:.9rem; }
-.tlpts { list-style:none; }
-.tlpts li { font-size:13px; color:var(--text2); padding:3px 0 3px 16px; position:relative; }
-.tlpts li::before { content:'▸'; position:absolute; left:0; top:6px; color:var(--green); font-size:9px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(400px, 0.92fr); gap: 56px; align-items: center; }
+    .status-line {
+      display: inline-flex; align-items: center; gap: 9px; margin-bottom: 25px; padding: 8px 12px;
+      border: 1px solid rgba(112, 214, 168, 0.26); border-radius: 8px; background: rgba(112, 214, 168, 0.055);
+      color: var(--mint); font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+    }
+    .status-light { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 5px rgba(112, 214, 168, 0.09); animation: status-pulse 2s ease-out infinite; }
+    @keyframes status-pulse { 50% { box-shadow: 0 0 0 10px rgba(112, 214, 168, 0); } }
+    .hero-kicker { margin-bottom: 14px; color: var(--copper-light); font-family: var(--mono); font-size: clamp(0.76rem, 1.4vw, 0.92rem); letter-spacing: 0.12em; text-transform: uppercase; }
+    .hero h1 { max-width: 800px; font-size: clamp(3.5rem, 7.6vw, 6.8rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.075em; }
+    .hero-name-outline { color: transparent; -webkit-text-stroke: 1.5px var(--copper-light); }
+    .hero-intro { max-width: 700px; margin-top: 26px; color: var(--ceramic-soft); font-size: clamp(1.02rem, 1.9vw, 1.22rem); line-height: 1.62; }
+    .hero-intro strong { color: var(--ceramic); font-weight: 600; }
+    .typed-line { display: inline-flex; align-items: center; min-height: 1.5em; margin-top: 10px; color: var(--signal); font-family: var(--mono); font-size: 0.95rem; font-weight: 600; }
+    .typed-line::before { margin-right: 8px; color: var(--mint); content: ">"; }
+    .typed-cursor { display: inline-block; width: 8px; height: 1.1em; margin-left: 4px; background: var(--signal); animation: cursor-blink 0.8s steps(1) infinite; }
+    @keyframes cursor-blink { 50% { opacity: 0; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button:hover { transform: translateY(-3px); }
+    .button-primary { border: 1px solid var(--signal); background: var(--signal); color: var(--board); box-shadow: 0 12px 35px rgba(255, 200, 87, 0.15); }
+    .button-secondary { border: 1px solid var(--line-strong); background: rgba(213, 121, 59, 0.055); color: var(--copper-light); }
+    .button-secondary:hover { border-color: var(--copper-light); background: rgba(213, 121, 59, 0.13); }
+    .button-small { min-height: 38px; padding: 0 13px; border-radius: 8px; font-family: var(--mono); font-size: 0.68rem; }
+    .hero-socials { display: flex; flex-wrap: wrap; gap: 19px; margin-top: 26px; }
+    .hero-socials a { display: inline-flex; align-items: center; gap: 7px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.75rem; transition: color 0.2s ease; }
+    .hero-socials a:hover { color: var(--signal); }
 
-/* ── CONTACT ── */
-.ct-wrap { max-width:680px; margin:0 auto; text-align:center; }
-.ct-sub { font-size:1rem; color:var(--text2); margin-bottom:2.5rem; }
-.ct-links { display:flex; justify-content:center; gap:1.2rem; flex-wrap:wrap; margin-bottom:2.8rem; }
-.ctlink {
-  display:flex; align-items:center; gap:9px; padding:13px 24px;
-  border:1px solid var(--border); color:var(--text2); text-decoration:none;
-  font-family:var(--disp); font-size:13px; font-weight:600; letter-spacing:1px;
-  background:var(--bg3); transition:border-color .3s,color .3s,background .3s,transform .3s,box-shadow .3s;
-}
-.ctlink:hover { border-color:var(--green); color:var(--green); background:rgba(0,255,136,.05); transform:translateY(-3px); box-shadow:0 8px 28px rgba(0,255,136,.1); }
-.cf { max-width:520px; margin:0 auto; text-align:left; }
-.fg { margin-bottom:1.1rem; }
-.fg label { display:block; font-family:var(--mono); font-size:10px; color:var(--green); letter-spacing:2px; margin-bottom:5px; }
-.fg input,.fg textarea {
-  width:100%; background:var(--bg3); border:1px solid var(--border);
-  color:var(--text); font-family:var(--body); font-size:14px;
-  padding:11px 15px; outline:none; resize:vertical; transition:border-color .3s;
-}
-.fg input:focus,.fg textarea:focus { border-color:rgba(0,255,136,.35); box-shadow:0 0 0 1px rgba(0,255,136,.12); }
-.fe { font-family:var(--mono); font-size:10px; color:#ff4466; margin-top:3px; display:none; }
-.fg.err .fe { display:block; }
-.fg.err input,.fg.err textarea { border-color:rgba(255,68,102,.4); }
-.fsuc { font-family:var(--mono); font-size:12px; color:var(--green); border:1px solid rgba(0,255,136,.3); background:rgba(0,255,136,.04); padding:.9rem; text-align:center; display:none; margin-top:.9rem; }
+    .scope-console {
+      position: relative; overflow: hidden; padding: 15px;
+      border: 1px solid var(--line-strong); border-radius: 26px; background: #051310;
+      box-shadow: 0 35px 100px rgba(0, 0, 0, 0.48), 0 0 0 8px rgba(213, 121, 59, 0.035);
+      transform: perspective(1000px) rotateY(-3deg) rotateX(1deg); transition: transform 0.3s ease;
+    }
+    body.theme-amber .scope-console { background: #120c04; }
+    .console-topbar { display: flex; align-items: center; justify-content: space-between; padding: 4px 5px 12px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .console-lights { display: flex; gap: 6px; }
+    .console-lights span { width: 7px; height: 7px; border-radius: 50%; background: var(--copper); }
+    .console-lights span:nth-child(2) { background: var(--signal); }
+    .console-lights span:nth-child(3) { background: var(--mint); }
 
-/* ── FOOTER ── */
-footer { border-top:1px solid var(--border); padding:1.8rem 6%; text-align:center; }
-footer p { font-family:var(--mono); font-size:11px; color:var(--text3); letter-spacing:1px; }
-footer span { color:var(--green); }
+    .scope-screen {
+      position: relative; height: 230px; overflow: hidden;
+      border: 1px solid rgba(112, 214, 168, 0.25); border-radius: 14px;
+      background:
+        linear-gradient(rgba(112, 214, 168, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112, 214, 168, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 50% 50%, rgba(112, 214, 168, 0.06), transparent 70%),
+        #03110d;
+      background-size: 24px 24px, 24px 24px, auto, auto;
+    }
+    .scope-screen canvas { display: block; width: 100%; height: 100%; }
+    .scope-overlay { position: absolute; top: 10px; left: 12px; color: var(--mint); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; }
+    .scope-overlay b { color: var(--signal); font-weight: 600; }
+    .scope-trigger { position: absolute; right: 12px; top: 10px; color: var(--copper-light); font-family: var(--mono); font-size: 0.6rem; }
+    .scope-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .scope-button {
+      flex: 1 1 auto; min-height: 36px; padding: 0 10px; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 8px; background: rgba(11, 39, 34, 0.68);
+      color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.64rem; font-weight: 600; letter-spacing: 0.06em;
+      transition: 0.2s ease;
+    }
+    .scope-button:hover { border-color: var(--copper); color: var(--signal); }
+    .scope-button.active { border-color: var(--signal); background: rgba(255, 200, 87, 0.1); color: var(--signal); }
+    .console-readout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; }
+    .readout-cell { padding: 10px; border: 1px solid rgba(240, 230, 207, 0.08); border-radius: 9px; background: rgba(11, 39, 34, 0.68); }
+    .readout-cell strong { display: block; color: var(--signal); font-family: var(--mono); font-size: 0.84rem; }
+    .readout-cell span { display: block; margin-top: 2px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.55rem; letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* ── ANIMS ── */
-@keyframes fu { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
-@keyframes fi { from{opacity:0} to{opacity:1} }
-@keyframes spin { to{transform:rotate(360deg)} }
-@keyframes fc { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
-.cbl { display:inline-block; width:2px; height:1em; background:var(--green); animation:blink 1s infinite; vertical-align:text-bottom; margin-left:2px; }
+    .serial-terminal { margin-top: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: rgba(2, 15, 12, 0.85); }
+    .serial-head { display: flex; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--line); color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .serial-body { height: 96px; padding: 8px 12px; overflow: hidden; font-family: var(--mono); font-size: 0.64rem; line-height: 1.65; }
+    .serial-body div { animation: boot-line 0.25s ease; }
+    .lvl-info { color: var(--ceramic-soft); }
+    .lvl-ok { color: var(--mint); }
+    .lvl-warn { color: var(--signal); }
+    .lvl-fault { color: var(--danger); }
+    .lvl-action { color: var(--copper-light); }
 
-/* ── RESPONSIVE ── */
-@media(max-width:920px){
-  .hero-wrap{grid-template-columns:1fr;text-align:center}
-  .htag2{margin:0 auto 2rem}
-  .hbtns{justify-content:center}
-  .hvis{display:none}
-  .about-grid{grid-template-columns:1fr;gap:2.5rem}
-  .nav-links{gap:1.2rem}
-}
-@media(max-width:600px){
-  .proj-grid,.skills-grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-  .ecard{grid-template-columns:40px 1fr}
-  .escore,.eyr{display:none}
-}
-</style>
+    .proof-strip { position: relative; z-index: 10; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px; overflow: hidden; }
+    .proof-item { position: relative; padding: 25px; border-right: 1px solid var(--line); }
+    .proof-item:last-child { border-right: 0; }
+    .proof-item::after { position: absolute; right: 12px; bottom: 10px; color: rgba(213, 121, 59, 0.3); font-family: var(--mono); font-size: 0.58rem; content: attr(data-channel); }
+    .proof-item strong { display: block; color: var(--signal); font-family: var(--mono); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1; }
+    .proof-item span { display: block; margin-top: 9px; color: var(--ceramic-soft); font-size: 0.78rem; font-weight: 500; }
+
+    .profile-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 0.9fr); gap: 44px; align-items: start; }
+    .about-copy { color: var(--ceramic-soft); font-size: 1.02rem; }
+    .about-copy p + p { margin-top: 18px; }
+    .about-copy strong { color: var(--ceramic); }
+    .role-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+    .role-pill, .tech-pill {
+      border: 1px solid rgba(213, 121, 59, 0.25); border-radius: 7px; background: rgba(213, 121, 59, 0.05);
+      color: var(--copper-light); font-family: var(--mono); font-size: 0.68rem; font-weight: 500;
+    }
+    .role-pill { padding: 8px 11px; }
+    .datasheet { overflow: hidden; }
+    .datasheet-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(5, 19, 16, 0.5); font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .datasheet-head b { color: var(--signal); }
+    .datasheet table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    .datasheet td { padding: 11px 20px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .datasheet tr:last-child td { border-bottom: 0; }
+    .datasheet td:first-child { width: 38%; color: var(--copper-light); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .datasheet td:last-child { color: var(--ceramic); }
+
+    .bench-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr); gap: 24px; align-items: stretch; }
+    .pcb-board {
+      position: relative; min-height: 430px; overflow: hidden;
+      border: 1px solid rgba(213, 121, 59, 0.3); border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(213, 121, 59, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(213, 121, 59, 0.04) 1px, transparent 1px),
+        #0a3028;
+      background-size: 22px 22px, 22px 22px, auto;
+    }
+    body.theme-amber .pcb-board { background-color: #2a1c0a; }
+    .pcb-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pcb-path { fill: none; stroke: rgba(213, 121, 59, 0.55); stroke-width: 2; }
+    .pcb-glow { fill: none; stroke: var(--signal); stroke-width: 2.5; stroke-dasharray: 5 135; stroke-linecap: round; filter: drop-shadow(0 0 4px rgba(255, 200, 87, 0.9)); animation: pcb-current 4.3s linear infinite; }
+    .pcb-glow.fast { animation-duration: 3.1s; animation-delay: -1.4s; }
+    @keyframes pcb-current { to { stroke-dashoffset: -140; } }
+    .pcb-label { position: absolute; color: rgba(240, 230, 207, 0.45); font-family: var(--mono); font-size: 0.56rem; letter-spacing: 0.1em; pointer-events: none; }
+
+    .component {
+      position: absolute; display: grid; place-items: center; cursor: pointer;
+      border: 1.5px solid #3a2e26; background: linear-gradient(145deg, rgba(255, 255, 255, 0.04), transparent), #101513;
+      color: var(--signal); font-family: var(--mono); font-size: 0.64rem; font-weight: 600; text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4); transition: 0.2s ease;
+    }
+    .component:hover, .component.active { border-color: var(--signal); box-shadow: 0 0 0 4px rgba(255, 200, 87, 0.12), 0 0 28px rgba(255, 200, 87, 0.25); transform: translateY(-2px); }
+    .component small { display: block; margin-top: 3px; color: var(--ceramic-soft); font-size: 0.52rem; font-weight: 400; letter-spacing: 0.08em; }
+    .comp-mcu { top: 50%; left: 50%; width: 130px; height: 130px; border-radius: 12px; transform: translate(-50%, -50%); }
+    .comp-mcu:hover, .comp-mcu.active { transform: translate(-50%, -52%); }
+    .comp-mcu::before, .comp-mcu::after { position: absolute; content: ""; }
+    .comp-mcu::before { inset: -9px 14px; border-block: 4px dotted #bc7749; }
+    .comp-mcu::after { inset: 14px -9px; border-inline: 4px dotted #bc7749; }
+    .comp-fpga { top: 34px; right: 34px; width: 108px; height: 76px; border-radius: 8px; }
+    .comp-sensor { top: 40px; left: 34px; width: 108px; height: 64px; border-radius: 8px; }
+    .comp-header { bottom: 36px; left: 34px; width: 118px; height: 56px; border-radius: 6px; background-image: repeating-linear-gradient(90deg, transparent 0 9px, rgba(213, 121, 59, 0.5) 9px 11px); background-size: 100% 6px; background-repeat: no-repeat; background-position: top; }
+    .comp-test { bottom: 100px; right: 44px; width: 86px; height: 56px; border-radius: 50px; }
+    .comp-connector { bottom: 30px; right: 36px; width: 110px; height: 50px; border-radius: 6px; border-style: dashed; }
+    .comp-power { top: 150px; left: 40px; width: 70px; height: 70px; border-radius: 50%; }
+
+    .bench-readout { padding: 26px; }
+    .bench-readout h3 { font-size: 1.15rem; letter-spacing: -0.02em; }
+    .bench-readout .ref { margin-top: 4px; color: var(--copper-light); font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.1em; }
+    .bench-readout p { margin-top: 14px; color: var(--ceramic-soft); font-size: 0.9rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+    .skill-tag { padding: 6px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.64rem; transition: 0.2s ease; }
+    .skill-tag:hover { border-color: var(--copper); color: var(--signal); transform: translateY(-2px); }
+    .bench-hint { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.62rem; }
+    .skill-level { display: grid; gap: 8px; margin-top: 16px; }
+    .skill-level div { display: grid; grid-template-columns: 110px 1fr 46px; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.62rem; color: var(--ceramic-soft); }
+    .skill-level i { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: rgba(240, 230, 207, 0.08); }
+    .skill-level i::after { display: block; width: var(--w, 50%); height: 100%; background: linear-gradient(90deg, var(--copper), var(--signal)); content: ""; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 19px; }
+    .project-card { position: relative; display: flex; overflow: hidden; flex-direction: column; grid-column: span 6; padding: 29px; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+    .project-card:hover { border-color: var(--line-strong); box-shadow: 0 32px 90px rgba(0, 0, 0, 0.43); transform: translateY(-6px); }
+    .project-card.featured { grid-column: span 12; }
+    .project-index { margin-bottom: 16px; color: var(--copper); font-family: var(--mono); font-size: 0.69rem; letter-spacing: 0.12em; }
+    .project-category { display: inline-flex; align-items: center; align-self: flex-start; gap: 7px; padding: 6px 9px; border: 1px solid rgba(112, 214, 168, 0.22); border-radius: 6px; background: rgba(112, 214, 168, 0.05); color: var(--mint); font-family: var(--mono); font-size: 0.62rem; font-weight: 600; text-transform: uppercase; }
+    .project-category::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; box-shadow: 0 0 7px currentColor; content: ""; }
+    .project-card h3 { max-width: 650px; margin-top: 17px; font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.14; letter-spacing: -0.035em; }
+    .project-block { margin-top: 14px; color: var(--ceramic-soft); font-size: 0.9rem; }
+    .project-block b { display: block; margin-bottom: 2px; color: var(--copper-light); font-family: var(--mono); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+
+    .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 18px; padding: 14px; border: 1px dashed var(--line-strong); border-radius: 12px; background: rgba(5, 19, 16, 0.35); }
+    .flow-node { padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--board-2); color: var(--ceramic); font-family: var(--mono); font-size: 0.62rem; font-weight: 600; white-space: nowrap; }
+    .flow-node.hot { border-color: var(--signal); color: var(--signal); }
+    .flow-arrow { position: relative; width: 26px; height: 2px; overflow: hidden; background: rgba(213, 121, 59, 0.35); flex: 0 0 auto; }
+    .flow-arrow::after { position: absolute; top: 0; left: -10px; width: 10px; height: 100%; background: var(--signal); content: ""; animation: flow-dot 1.4s linear infinite; }
+    @keyframes flow-dot { to { left: 100%; } }
+
+    .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 18px; }
+    .result-cell { padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: rgba(5, 19, 16, 0.3); }
+    .result-cell strong { display: block; color: var(--signal); font-family: var(--mono); font-size: 0.85rem; }
+    .result-cell span { display: block; margin-top: 4px; color: var(--ceramic-soft); font-size: 0.65rem; line-height: 1.35; }
+    .project-bottom { margin-top: auto; padding-top: 20px; }
+    .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tech-pill { padding: 5px 8px; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+    .analyser { overflow: hidden; }
+    .analyser-head { display: flex; justify-content: space-between; padding: 14px 20px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ceramic-soft); }
+    .analyser-body { overflow-x: auto; padding: 18px 20px 10px; }
+    .analyser-inner { min-width: 760px; }
+    .time-axis { display: grid; grid-template-columns: 150px repeat(24, 1fr); margin-bottom: 8px; color: var(--copper-light); font-family: var(--mono); font-size: 0.56rem; }
+    .time-axis span { grid-column: span 6; border-left: 1px solid var(--line-strong); padding-left: 5px; }
+    .time-axis span:first-child { grid-column: 1; border: 0; }
+    .channel { display: grid; grid-template-columns: 150px repeat(24, 1fr); align-items: center; min-height: 46px; border-top: 1px dashed var(--line); }
+    .channel-name { padding-right: 10px; font-family: var(--mono); font-size: 0.62rem; color: var(--ceramic-soft); }
+    .channel-name b { display: block; color: var(--ceramic); font-size: 0.74rem; font-weight: 600; }
+    .pulse {
+      position: relative; height: 22px; cursor: pointer; border: 1.5px solid var(--copper-light); border-bottom: 0; border-radius: 3px 3px 0 0;
+      background: rgba(255, 200, 87, 0.12); transition: 0.2s ease;
+    }
+    .pulse::before, .pulse::after { position: absolute; bottom: -14px; width: 1.5px; height: 14px; background: var(--copper-light); content: ""; }
+    .pulse::before { left: -1.5px; }
+    .pulse::after { right: -1.5px; }
+    .pulse:hover, .pulse.active { background: rgba(255, 200, 87, 0.32); border-color: var(--signal); box-shadow: 0 0 14px rgba(255, 200, 87, 0.35); }
+    .low { height: 1.5px; background: rgba(213, 121, 59, 0.35); align-self: end; margin-bottom: 11px; }
+    .experience-panel { display: none; margin-top: 18px; padding: 30px; }
+    .experience-panel.active { display: block; animation: panel-in 0.4s ease; }
+    @keyframes panel-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+    .experience-panel h3 { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; letter-spacing: -0.04em; }
+    .company { margin-top: 6px; color: var(--signal); font-family: var(--mono); font-size: 0.8rem; }
+    .experience-meta { display: flex; flex-wrap: wrap; gap: 10px 21px; margin-top: 13px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.68rem; }
+    .experience-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .achievement-list { display: grid; gap: 12px; margin-top: 22px; list-style: none; }
+    .achievement-list li { position: relative; padding-left: 26px; color: var(--ceramic-soft); font-size: 0.9rem; }
+    .achievement-list li::before { position: absolute; top: 0.7em; left: 0; width: 12px; height: 2px; background: var(--copper); box-shadow: 0 0 6px rgba(213, 121, 59, 0.6); content: ""; }
+
+    .bench-now { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .bench-item { padding: 22px; }
+    .bench-item .st { display: inline-flex; align-items: center; gap: 6px; color: var(--mint); font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .bench-item .st::before { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 7px currentColor; content: ""; animation: node-blink 1.6s infinite; }
+    .bench-item h3 { margin-top: 10px; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .bench-item p { margin-top: 8px; color: var(--ceramic-soft); font-size: 0.84rem; }
+    .progress { height: 6px; margin-top: 14px; overflow: hidden; border-radius: 3px; background: rgba(240, 230, 207, 0.08); }
+    .progress i { display: block; width: var(--w); height: 100%; background: linear-gradient(90deg, var(--copper), var(--signal)); }
+
+    .timeline-and-certs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .info-panel { padding: 27px; }
+    .info-panel-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+    .info-panel-title h3 { font-size: 1.25rem; letter-spacing: -0.03em; }
+    .info-panel-title span { color: var(--copper); font-family: var(--mono); font-size: 0.6rem; }
+    .timeline-list { display: grid; gap: 17px; }
+    .timeline-entry { position: relative; padding-left: 20px; border-left: 1px solid var(--line-strong); }
+    .timeline-entry::before { position: absolute; top: 6px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 8px rgba(255, 200, 87, 0.5); content: ""; }
+    .timeline-entry strong { display: block; font-size: 0.88rem; }
+    .timeline-entry span { display: block; margin-top: 3px; color: var(--copper-light); font-family: var(--mono); font-size: 0.62rem; }
+    .timeline-entry p { margin-top: 5px; color: var(--ceramic-soft); font-size: 0.75rem; }
+
+    .contact-board { overflow: hidden; padding: 62px 50px; border-color: var(--line-strong); text-align: center; }
+    .contact-board::after { position: absolute; top: -220px; left: 50%; width: 560px; height: 430px; border-radius: 50%; background: rgba(255, 200, 87, 0.08); filter: blur(70px); transform: translateX(-50%); content: ""; pointer-events: none; }
+    .contact-board > * { position: relative; z-index: 2; }
+    .contact-board h2 { max-width: 890px; margin-inline: auto; font-size: clamp(2.2rem, 5.6vw, 4.8rem); line-height: 1; letter-spacing: -0.06em; }
+    .contact-board p { max-width: 700px; margin: 21px auto 0; color: var(--ceramic-soft); font-size: 1rem; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 11px; margin-top: 31px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 13px 25px; margin-top: 27px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.69rem; }
+    .contact-links a, .contact-links span { display: inline-flex; align-items: center; gap: 7px; }
+    .contact-links a:hover { color: var(--signal); }
+
+    .footer { padding: 26px 0 38px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--ceramic-soft); font-family: var(--mono); font-size: 0.65rem; }
+    .footer-status { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-status::before { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 7px var(--mint); content: ""; }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a:hover { color: var(--signal); }
+
+    .back-to-top { position: fixed; right: 21px; bottom: 21px; z-index: 100; display: grid; width: 44px; height: 44px; cursor: pointer; pointer-events: none; place-items: center; border: 1px solid var(--copper); border-radius: 10px; background: var(--board-2); color: var(--signal); box-shadow: var(--shadow); opacity: 0; transform: translateY(12px); transition: 0.22s ease; }
+    .back-to-top.visible { pointer-events: auto; opacity: 1; transform: translateY(0); }
+    .toast { position: fixed; right: 21px; bottom: 78px; z-index: 1500; max-width: 330px; padding: 13px 16px; border: 1px solid var(--copper); border-radius: 9px; background: var(--board-2); box-shadow: var(--shadow); color: var(--ceramic); font-family: var(--mono); font-size: 0.69rem; opacity: 0; pointer-events: none; transform: translateY(12px); transition: 0.22s ease; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 1040px) {
+      .nav-links { position: fixed; top: 0; right: -100%; display: flex; width: min(84vw, 380px); height: 100vh; padding: 105px 25px 35px; flex-direction: column; align-items: stretch; gap: 6px; border-left: 1px solid var(--line); background: var(--board-2); box-shadow: -30px 0 80px rgba(0, 0, 0, 0.45); transition: right 0.28s ease; }
+      .nav-links.open { right: 0; }
+      .nav-link { display: block; padding: 14px; font-size: 0.9rem; }
+      .menu-toggle { position: relative; z-index: 1001; display: grid; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .scope-console { width: min(100%, 620px); margin-inline: auto; transform: none; }
+      .proof-strip { grid-template-columns: repeat(2, 1fr); }
+      .proof-item:nth-child(2) { border-right: 0; }
+      .proof-item:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+      .profile-grid, .bench-grid { grid-template-columns: 1fr; }
+      .project-card, .project-card.featured { grid-column: span 12; }
+      .bench-now { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .container { width: min(calc(100% - 28px), var(--max-width)); }
+      .section { padding: 80px 0; }
+      .nav-resume, .brand-text { display: none; }
+      .hero { min-height: auto; padding-top: 125px; }
+      .hero h1 { font-size: clamp(3.4rem, 17vw, 5rem); }
+      .scope-screen { height: 190px; }
+      .console-readout { grid-template-columns: 1fr 1fr 1fr; }
+      .pcb-board { min-height: 400px; }
+      .comp-mcu { width: 108px; height: 108px; }
+      .comp-fpga { width: 92px; height: 66px; right: 16px; top: 22px; }
+      .comp-sensor { width: 92px; left: 16px; top: 22px; }
+      .comp-header { left: 16px; bottom: 22px; width: 100px; }
+      .comp-connector { right: 16px; bottom: 20px; width: 96px; }
+      .comp-test { right: 20px; bottom: 90px; }
+      .comp-power { left: 18px; top: 130px; width: 60px; height: 60px; }
+      .result-grid { grid-template-columns: 1fr; }
+      .timeline-and-certs { grid-template-columns: 1fr; }
+      .contact-board { padding: 48px 20px; }
+      .contact-actions .button, .hero-actions .button { width: 100%; }
+      .footer-row { flex-direction: column; align-items: flex-start; }
+      .proof-strip { grid-template-columns: 1fr 1fr; }
+      .datasheet td { padding: 10px 14px; }
+    }
+    @media (max-width: 470px) {
+      .proof-strip { grid-template-columns: 1fr; }
+      .proof-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .proof-item:last-child { border-bottom: 0; }
+      .console-readout { grid-template-columns: 1fr; }
+      .experience-panel { padding: 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+      .scope-console { transform: none; }
+    }
+  </style>
 </head>
-<body>
 
-<!-- LOADER -->
-<div id="loader">
-  <div class="ld-title">// INITIALIZING PORTFOLIO.exe</div>
-  <div class="ld-bar"><div class="ld-fill" id="lf" style="width:0"></div></div>
-  <div class="ld-msg" id="lm">LOADING MODULES...</div>
-</div>
+<body class="booting">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-<!-- CURSOR -->
-<div id="cur"></div>
-<div id="cur2"></div>
-
-<!-- NAV -->
-<nav id="nav">
-  <div class="logo"><em>// </em>ANIRUDH<em>.exe</em></div>
-  <ul class="nav-links">
-    <li><a href="#hero">Home</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#certs">Certs</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<div id="hero">
-  <canvas id="cbg"></canvas>
-  <div class="grid-bg"></div>
-  <div class="scan"></div>
-  <div class="hero-wrap">
-    <div>
-      <div class="htag">// ECE Engineer · Anurag University · Class of 2027</div>
-      <h1 class="hname">Nemani <span class="g">Anirudh</span></h1>
-      <div class="htitle">&gt; Embedded Systems &amp; FPGA Developer_<span class="cbl"></span></div>
-      <div class="hhl">ECE Student | Embedded Systems &amp; FPGA | Arduino · ESP32 · Embedded C · PLC · Verilog HDL · MATLAB · IoT | UART · SPI · I²C | Seeking Internship 2025</div>
-      <p class="htag2">
-        Building <strong>real hardware that works</strong> — from ESP32 firmware to Verilog RTL pipelines on Artix-7 FPGA.<br>
-        Engineered for <strong>precision</strong>. Optimized for <strong>impact</strong>.
-      </p>
-      <div class="hbtns">
-        <a href="#projects" class="btn-g">▶ View Projects</a>
-        <a href="#contact" class="btn-o">✉ Contact Me</a>
+  <div class="boot" id="boot" aria-live="polite">
+    <div class="boot-inner">
+      <div class="boot-title">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"></rect><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"></path></svg>
+        NA_PORTFOLIO · BOOTLOADER v2.0
       </div>
-    </div>
-    <div class="hvis">
-      <div class="aring">
-        <div class="aglow"></div>
-        <div class="ain"><div class="aini">AN</div></div>
-      </div>
-      <div class="chip">ESP32</div>
-      <div class="chip">Verilog RTL</div>
-      <div class="chip">Artix-7 FPGA</div>
-      <div class="chip">Arduino</div>
-      <div class="chip">PCB Design</div>
-      <div class="chip">MATLAB</div>
+      <div class="boot-log" id="boot-log"></div>
+      <div class="boot-bar"><i id="boot-bar"></i></div>
+      <button class="boot-skip" id="boot-skip" type="button">Skip boot ›</button>
     </div>
   </div>
-  <svg class="wave-wrap" viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <polyline id="wv" fill="none" stroke="#00ff88" stroke-width="1.5" points=""/>
-  </svg>
-</div>
 
-<!-- ABOUT -->
-<div class="sec-wrap"><div id="about" class="sec rv">
-  <div class="slabel">// 01. about</div>
-  <h2 class="stitle">About Me</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I'm a <strong>third-year Electronics and Communication Engineering student</strong> at Anurag University, Hyderabad (CGPA: 8.59), passionate about the full hardware stack — from UART/I²C firmware to synthesizable Verilog RTL.</p>
-      <p>My expertise spans <strong>FPGA-based RTL design</strong>, <strong>IoT embedded systems</strong>, <strong>MATLAB/Simulink modelling</strong>, and <strong>industrial instrumentation</strong>. I've built real-time motor protection firmware on ESP32, synthesized DSP pipelines on Xilinx Artix-7 achieving 14× hardware speedup, and designed PCBs end-to-end.</p>
-      <p>I also bring <strong>signal processing and ML experience</strong> through MATLAB — building species recognition systems using MFCC feature extraction and SVM/KNN classifiers with ~80% accuracy.</p>
-      <p>Currently seeking <strong>embedded systems / FPGA / automotive embedded internships</strong> where I can contribute to firmware development, hardware-software integration, and real-time system design.</p>
-    </div>
-    <div class="stats">
-      <div class="scard"><div class="snum">8.59</div><div class="slbl">CGPA / 10.0</div></div>
-      <div class="scard"><div class="snum">4+</div><div class="slbl">Major Projects</div></div>
-      <div class="scard"><div class="snum">14×</div><div class="slbl">FPGA Speedup</div></div>
-      <div class="scard"><div class="snum">1</div><div class="slbl">Patent Filed</div></div>
-    </div>
-  </div>
-</div></div>
+  <div class="probe-glow" id="probe-glow" aria-hidden="true"></div>
 
-<!-- EDUCATION -->
-<div class="sec-wrap"><div id="education" class="sec rv">
-  <div class="slabel">// 02. education</div>
-  <h2 class="stitle">Education</h2>
-  <div class="edu-list">
-    <div class="ecard">
-      <div class="eico">🎓</div>
-      <div><div class="edeg">B.Tech — Electronics &amp; Communication Engineering</div><div class="esch">Anurag University, Hyderabad, Telangana</div></div>
-      <div><div class="escore">8.59 / 10</div><div class="eyr">2023 – Present</div></div>
-    </div>
-    <div class="ecard">
-      <div class="eico">📚</div>
-      <div><div class="edeg">Class XII — TSBIE</div><div class="esch">Trividyaa Junior College, Hyderabad, Telangana</div></div>
-      <div><div class="escore">91%</div><div class="eyr">2021 – 2023</div></div>
-    </div>
-    <div class="ecard">
-      <div class="eico">🏫</div>
-      <div><div class="edeg">Class X — SSLC</div><div class="esch">The Secunderabad Public School, Hyderabad</div></div>
-      <div><div class="escore">77%</div><div class="eyr">2021</div></div>
-    </div>
-  </div>
-</div></div>
+  <div class="site-shell">
+    <header class="nav-wrap" id="site-header">
+      <nav class="navbar container" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Nemani Anirudh portfolio home">
+          <span class="brand-chip">NA</span>
+          <span class="brand-text">
+            <strong>Nemani Anirudh</strong>
+            <small>Embedded · Electronics · PCB</small>
+          </span>
+        </a>
 
-<!-- SKILLS -->
-<div class="sec-wrap"><div id="skills" class="sec rv">
-  <div class="slabel">// 03. technical skills</div>
-  <h2 class="stitle">Technical Skills</h2>
-  <div class="skills-grid">
-    <div class="skcol">
-      <div class="skchead">▸ Microcontrollers &amp; Processors</div>
-      <div class="tags">
-        <span class="tag">Arduino Uno/Nano</span>
-        <span class="tag">ESP32</span>
-        <span class="tag">8086</span>
-        <span class="tag">8051</span>
-        <span class="tag">TMS320C50 DSP</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Communication Protocols</div>
-      <div class="tags">
-        <span class="tag">I²C</span>
-        <span class="tag">SPI</span>
-        <span class="tag">UART</span>
-        <span class="tag">CAN (basics)</span>
-        
-    
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Programming Languages</div>
-      <div class="tags">
-        <span class="tag">Embedded C</span>
-        <span class="tag">Verilog HDL</span>
-        <span class="tag">Python (basics)</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Tools &amp; Software</div>
-      <div class="tags">
-        <span class="tag">MATLAB</span>
-        <span class="tag">Simulink</span>
-        <span class="tag">Stateflow (basics)</span>
-        <span class="tag">Xilinx Vivado</span>
-        <span class="tag">Cadence</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ FPGA Platforms</div>
-      <div class="tags">
-        <span class="tag">Xilinx Artix-7</span>
-        <span class="tag">Xilinx Zynq-7</span>
-        <span class="tag">DSP48E1 Slices</span>
-        <span class="tag">Block RAM</span>
-        <span class="tag">Fixed-Point Q16.16</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Hardware Skills</div>
-      <div class="tags">
-        <span class="tag">PCB Design</span>
-        <span class="tag">PCB Fabrication</span>
-        <span class="tag">Circuit Design</span>
-        <span class="tag">Sensor Integration</span>
-        <span class="tag">Contactor Control</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Sensors</div>
-      <div class="tags">
-        <span class="tag">ACS712 (Current)</span>
-        <span class="tag">AS7265x Vis-NIR</span>
-        <span class="tag">DHT22 Temp/Humidity</span>
-        <span class="tag">Soil Moisture</span>
-        <span class="tag">Pulse Rate</span>
-        <span class="tag">FSR</span>
-        <span class="tag">Isolated AC Voltage</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Industrial Instrumentation</div>
-      <div class="tags">
-        <span class="tag">RTD</span>
-        <span class="tag">Thermocouple</span>
-        <span class="tag">Temperature Transmitters</span>
-        <span class="tag">Process Control</span>
-      </div>
-    </div>
-    <div class="skcol">
-      <div class="skchead">▸ Domains</div>
-      <div class="tags">
-        <span class="tag">Embedded Firmware</span>
-        <span class="tag">IoT Systems</span>
-        <span class="tag">Signal Processing</span>
-        <span class="tag">FPGA Design</span>
-        <span class="tag">MFCC Feature Extraction</span>
-        <span class="tag">SVM / KNN (ML)</span>
-      </div>
-    </div>
-  </div>
-</div></div>
-
-<!-- PROJECTS -->
-<div class="sec-wrap"><div id="projects" class="sec rv">
-  <div class="slabel">// 04. projects</div>
-  <h2 class="stitle">Projects</h2>
-  <div class="proj-grid">
-
-    <div class="pcard">
-      <div class="pnum">PROJECT_01</div>
-      <div class="ptitle">FPGA-Based Real-Time Soil Nutrient Analyzer</div>
-      <div class="pperiod">Jan 2025 – Present · AMD/Xilinx FPGA Hackathon 2026</div>
-      <p class="pdesc">Complete synthesizable Verilog RTL pipeline on XC7A35T-FTG256-1 predicting 5 soil nutrients from 18-channel Vis-NIR spectral data within 847 µs at under 2W.</p>
-      <ul class="phigh">
-        <li>400 kHz I²C master (15-state FSM) for AMS AS7265x 18-channel sensor</li>
-        <li>Q16.16 fixed-point DSP pipeline with 5-tap Savitzky-Golay smoothing</li>
-        <li>DSP48E1 MAC slices — 90 MAC ops, <strong style="color:var(--green)">14× faster</strong> than ARM Cortex-M4</li>
-        <li>Hardware-accelerated Multiple Linear Regression engine</li>
-      </ul>
-      <div class="ptechs">
-        <span class="ptag">Verilog RTL</span><span class="ptag">Artix-7</span><span class="ptag">Vivado</span><span class="ptag">DSP48E1</span><span class="ptag">I²C FSM</span><span class="ptag">Q16.16 Fixed-Point</span>
-      </div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">PROJECT_02</div>
-      <div class="ptitle">IoT-Based Smart Motor Protection System</div>
-      <div class="pperiod">March 2025 – Present</div>
-      <p class="pdesc">Real-time firmware on ESP32 protecting a 415V three-phase induction motor (agricultural borewell pumps), with fault response under 100 ms.</p>
-      <ul class="phigh">
-        <li>Three-phase current monitoring via ACS712 over UART — overload &amp; phase-loss detection</li>
-        <li>Isolated AC voltage sensor over I²C — guards &lt;360V / &gt;440V faults</li>
-        <li>Auto motor disconnection via contactor relay on fault persistence</li>
-        <li>Eliminated manual intervention entirely through automated trip logic</li>
-      </ul>
-      <div class="ptechs">
-        <span class="ptag">ESP32</span><span class="ptag">Embedded C</span><span class="ptag">I²C</span><span class="ptag">UART</span><span class="ptag">ACS712</span><span class="ptag">IoT</span>
-      </div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">PROJECT_03</div>
-      <div class="ptitle">Smart Assistive Pen &amp; Pad — Learning Disabilities</div>
-      <div class="pperiod">Sep 2025 – Jan 2026</div>
-      <p class="pdesc">Patented assistive technology for children with ADHD, Autism, and Speech Construction Disorder. Won 3rd prize competing against 30+ teams.</p>
-      <ul class="phigh">
-        <li>🏆 Patent secured + 3rd prize at department-wide tech hackathon</li>
-        <li>Pulse rate + FSR sensors over I²C + vibration haptic motor on ESP32 wristband</li>
-        <li>Smart stylus with ML-based handwriting irregularity detection</li>
-        <li>Personalized speech therapy, focus exercises, and audio-video learning modules</li>
-      </ul>
-      <div class="ptechs">
-        <span class="ptag">ESP32</span><span class="ptag">Embedded C</span><span class="ptag">I²C</span><span class="ptag">FSR</span><span class="ptag">ML</span><span class="ptag">Haptics</span>
-      </div>
-    </div>
-
-    <div class="pcard">
-      <div class="pnum">PROJECT_04</div>
-      <div class="ptitle">Smart Species Recognition via Speech Signal</div>
-      <div class="pperiod">Oct 2024 – Nov 2024</div>
-      <p class="pdesc">MATLAB-based intelligent animal species recognition from vocalizations using audio signal processing. Built as a 4-member team project.</p>
-      <ul class="phigh">
-        <li>MFCC feature extraction via MATLAB Signal Processing Toolbox</li>
-        <li>Trained SVM and KNN classifiers — ~80% species classification accuracy</li>
-        <li>End-to-end MATLAB pipeline: audio I/O → preprocessing → feature extraction → evaluation</li>
-      </ul>
-      <div class="ptechs">
-        <span class="ptag">MATLAB</span><span class="ptag">Signal Processing</span><span class="ptag">MFCC</span><span class="ptag">SVM</span><span class="ptag">KNN</span><span class="ptag">Machine Learning</span>
-      </div>
-    </div>
-
-  </div>
-</div></div>
-
-<!-- EXPERIENCE -->
-<div class="sec-wrap"><div id="experience" class="sec rv">
-  <div class="slabel">// 05. experience &amp; workshops</div>
-  <h2 class="stitle">Experience</h2>
-  <div class="tl">
-
-    <div class="tli">
-      <div class="tlcard">
-        <div class="tlrole">Engineering Intern</div>
-        <div class="tlco">Vedsri IT Solutions Pvt. Ltd. · ISO 9001 Certified · Hyderabad, Telangana</div>
-        <div class="tlperiod">ELECTRONIC INSTRUMENTATION &amp; INDUSTRIAL TEMPERATURE SENSING</div>
-        <ul class="tlpts">
-          <li>Interned at an ISO 9001-certified manufacturer of process control instruments specialising in temperature measurement and industrial automation.</li>
-          <li>Hands-on exposure to RTDs and Thermocouples — operating principles, accuracy characteristics, and signal behaviour under real field conditions.</li>
-          <li>Assisted engineers in evaluating sensor suitability by analysing operating environment, temperature range, industry type, and measurement accuracy requirements.</li>
-          <li>Developed practical understanding of RTD vs Thermocouple trade-offs: high precision &amp; stability vs wide temperature range &amp; rugged construction.</li>
+        <ul class="nav-links" id="nav-links">
+          <li><a class="nav-link active" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#profile">Profile</a></li>
+          <li><a class="nav-link" href="#workbench">Skills</a></li>
+          <li><a class="nav-link" href="#projects">Projects</a></li>
+          <li><a class="nav-link" href="#experience">Experience</a></li>
+          <li><a class="nav-link" href="#bench">On the bench</a></li>
+          <li><a class="nav-link" href="#credentials">Education</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </div>
 
-    <div class="tli">
-      <div class="tlcard">
-        <div class="tlrole">PCB Design Workshop</div>
-        <div class="tlco">Physitech Electronics · Anurag University, Hyderabad</div>
-        <div class="tlperiod">PRINTED CIRCUIT BOARD DESIGN &amp; FABRICATION</div>
-        <ul class="tlpts">
-          <li>Fabricated a fully functional PCB — schematic entry, component placement, routing, and board-level testing.</li>
-        </ul>
-      </div>
-    </div>
+        <div class="nav-actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch between solder-mask green and oscilloscope amber">
+            <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-6 3 12 3-9 2 6 2-3h5"></path></svg>
+          </button>
+          <a class="nav-resume" href="https://drive.google.com/file/d/1SN-zBetaDF66LiVOadL4uWx2d7rkYYKk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
+            View résumé
+          </a>
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open navigation menu">
+            <svg class="icon" id="menu-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M4 12h16"></path><path d="M4 17h16"></path></svg>
+          </button>
+        </div>
+      </nav>
+    </header>
 
-    <div class="tli">
-      <div class="tlcard">
-        <div class="tlrole">Tech Lead — VLSI Club</div>
-        <div class="tlco">Anurag University</div>
-        <div class="tlperiod">VLSI DESIGN · SEMICONDUCTOR · FPGA SYSTEMS</div>
-        <ul class="tlpts">
-          <li>Led organisation of technical competitions and workshops on VLSI design, semiconductor technologies, and FPGA-based systems.</li>
-        </ul>
-      </div>
-    </div>
+    <main id="main-content">
+      <section class="hero" id="home">
+        <svg class="hero-traces" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <path class="trace-base" d="M0 170H180V260H330V395H500"></path>
+          <path class="trace-pulse" d="M0 170H180V260H330V395H500"></path>
+          <path class="trace-base" d="M1440 120H1260V225H1120V350H980"></path>
+          <path class="trace-pulse delay-1" d="M1440 120H1260V225H1120V350H980"></path>
+          <path class="trace-base" d="M0 730H240V625H410V540H610"></path>
+          <path class="trace-pulse delay-2" d="M0 730H240V625H410V540H610"></path>
+          <path class="trace-base" d="M1440 690H1310V610H1180V520H1060"></path>
+          <path class="trace-pulse" d="M1440 690H1310V610H1180V520H1060"></path>
+          <circle class="trace-node" cx="180" cy="260" r="4"></circle>
+          <circle class="trace-node" cx="1120" cy="350" r="4"></circle>
+          <circle class="trace-node" cx="410" cy="540" r="4"></circle>
+          <circle class="trace-node" cx="1180" cy="520" r="4"></circle>
+        </svg>
 
-    <div class="tli">
-      <div class="tlcard">
-        <div class="tlrole">IETE Student Chapter Member</div>
-        <div class="tlco">Institution of Electronics &amp; Telecommunication Engineers</div>
-        <div class="tlperiod">EMBEDDED SYSTEMS · COMMUNICATION TECHNOLOGIES</div>
-        <ul class="tlpts">
-          <li>Participated in technical conferences and seminars covering embedded systems and communication technologies.</li>
-        </ul>
-      </div>
-    </div>
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <div class="status-line">
+                <span class="status-light" aria-hidden="true"></span>
+                SYSTEM ONLINE · OPEN TO INTERNSHIPS AND GRADUATE ROLES
+              </div>
+              <p class="hero-kicker">Final-year ECE student · Hyderabad, India</p>
+              <h1>Nemani<br /><span class="hero-name-outline">Anirudh.</span></h1>
+              <p class="hero-intro">
+                I build <strong>embedded electronics that work in the field</strong>: sensor circuits, ESP32 firmware, motor protection hardware and printed circuit boards, tested on a real bench and not only in simulation.
+              </p>
+              <div class="typed-line" aria-live="polite">
+                <span id="typed-text">Embedded firmware on ESP32</span>
+                <span class="typed-cursor" aria-hidden="true"></span>
+              </div>
+              <div class="hero-actions">
+                <a class="button button-primary" href="#projects">
+                  See my projects
+                  <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+                </a>
+                <a class="button button-secondary" href="https://drive.google.com/file/d/1SN-zBetaDF66LiVOadL4uWx2d7rkYYKk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
+                  View résumé
+                </a>
+              </div>
+              <div class="hero-socials">
+                <a href="https://linkedin.com/in/anirudhnss" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 11v5M8 8v.01M12 16v-5M12 13.5a2.5 2.5 0 0 1 5 0V16"></path></svg>
+                  LinkedIn
+                </a>
+                <a href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">
+                  <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"></path><path d="M8 19c-3 .9-3-1.5-4-2"></path></svg>
+                  GitHub
+                </a>
+                <a href="mailto:nanirudh01@gmail.com">
+                  <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                  Email
+                </a>
+              </div>
+            </div>
 
+            <div class="scope-console" id="scope-console" aria-label="Interactive oscilloscope demo">
+              <div class="console-topbar">
+                <span>NA_SCOPE · 2 CH · 100 MS/s</span>
+                <div class="console-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+              <div class="scope-screen">
+                <canvas id="scope-canvas" width="600" height="230" aria-label="Live waveform"></canvas>
+                <div class="scope-overlay" id="scope-overlay">CH1 <b>PWM</b> · 1 kHz · 3.3 V</div>
+                <div class="scope-trigger">TRIG ▲ 1.65 V</div>
+              </div>
+              <div class="scope-controls" role="group" aria-label="Choose signal">
+                <button class="scope-button active" type="button" data-mode="pwm">PWM</button>
+                <button class="scope-button" type="button" data-mode="uart">UART</button>
+                <button class="scope-button" type="button" data-mode="spi">SPI CLK</button>
+                <button class="scope-button" type="button" data-mode="mains">3-PH AC</button>
+                <button class="scope-button" type="button" data-mode="noise">SENSOR</button>
+              </div>
+              <div class="console-readout">
+                <div class="readout-cell"><strong id="ro-freq">1.00 kHz</strong><span>Frequency</span></div>
+                <div class="readout-cell"><strong id="ro-vpp">3.30 V</strong><span>Vpp</span></div>
+                <div class="readout-cell"><strong id="ro-duty">50 %</strong><span id="ro-duty-label">Duty cycle</span></div>
+              </div>
+              <div class="serial-terminal" aria-label="Simulated serial monitor">
+                <div class="serial-head"><span>Serial monitor · 115200 baud</span><span>AquaGuardAI fw</span></div>
+                <div class="serial-body" id="serial-body"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proof-strip card reveal" aria-label="Quick facts">
+            <div class="proof-item" data-channel="CH.01"><strong>8.54</strong><span>CGPA, B.Tech ECE</span></div>
+            <div class="proof-item" data-channel="CH.02"><strong>2</strong><span>Industry internships (sensors, controls, instrumentation)</span></div>
+            <div class="proof-item" data-channel="CH.03"><strong>4</strong><span>Hardware projects built and tested</span></div>
+            <div class="proof-item" data-channel="CH.04"><strong>1</strong><span>Student startup co-founded (AquaGuardAI)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-board" id="profile">
+        <span class="silk tl">U1 · PROFILE</span>
+        <span class="silk br">REV 2.0</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">01 · Who I am</span>
+            <h2>An electronics student who likes<br />the <span class="accent">hands-on side</span> of engineering.</h2>
+          </div>
+
+          <div class="profile-grid">
+            <div class="about-copy reveal">
+              <p>
+                I am a fourth-year Electronics and Communication Engineering student at <strong>Anurag University, Hyderabad</strong>. My interest is in embedded systems and electronics hardware: reading sensors, writing firmware, designing circuits and getting boards to work.
+              </p>
+              <p>
+                At <strong>Seisou Labs</strong> (Bengaluru) I handled sensors and controls for an ESP32-based cooling platform, including thermocouple and flow-sensor calibration, SSR relay control and on-site commissioning. At <strong>Vedsri IT Solutions</strong> I learned how RTDs and thermocouples behave in industrial conditions and helped with sensor selection for clients.
+              </p>
+              <p>
+                I co-founded <strong>AquaGuardAI</strong>, a student startup building a low-cost protection unit for three-phase borewell motors used by farmers. I lead the four-member technical team and designed the sensing hardware and firmware.
+              </p>
+              <div class="role-pills">
+                <span class="role-pill">Embedded firmware</span>
+                <span class="role-pill">Sensor integration</span>
+                <span class="role-pill">PCB design</span>
+                <span class="role-pill">Instrumentation</span>
+                <span class="role-pill">IoT systems</span>
+                <span class="role-pill">FPGA basics</span>
+              </div>
+            </div>
+
+            <aside class="datasheet card vias reveal" aria-label="Profile summary in datasheet format">
+              <div class="datasheet-head"><span>Datasheet · <b>NA-2026</b></span><span>Page 1 of 1</span></div>
+              <table>
+                <tr><td>Device</td><td>Nemani Anirudh</td></tr>
+                <tr><td>Package</td><td>B.Tech ECE, Anurag University (2023–2027)</td></tr>
+                <tr><td>Core</td><td>Embedded systems and electronics hardware</td></tr>
+                <tr><td>Firmware</td><td>Embedded C on ESP32 and Arduino</td></tr>
+                <tr><td>Interfaces</td><td>I²C, SPI, UART, CAN (basics)</td></tr>
+                <tr><td>Sensors</td><td>Current, AC voltage, ultrasonic, temperature, humidity, pulse, force</td></tr>
+                <tr><td>Design tools</td><td>Altium Designer, KiCad, MATLAB, Simulink, Vivado</td></tr>
+                <tr><td>Operating location</td><td>Hyderabad, Telangana (open to relocation)</td></tr>
+                <tr><td>Availability</td><td>Internships now, full-time from mid-2027</td></tr>
+                <tr><td>Languages</td><td>English, Telugu, Hindi</td></tr>
+              </table>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="workbench">
+        <span class="silk tl">PCB-01 · SKILLS</span>
+        <span class="silk br">2-LAYER · 1.6 mm</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">02 · Skills board</span>
+            <h2>Hover or tap a component<br />to see <span class="copper">what I can do with it.</span></h2>
+            <p>Each part on this board stands for a group of skills. Levels are my honest self-assessment, not certifications.</p>
+          </div>
+
+          <div class="bench-grid">
+            <div class="pcb-board reveal" id="pcb-board">
+              <svg class="pcb-svg" viewBox="0 0 600 430" preserveAspectRatio="none" aria-hidden="true">
+                <path class="pcb-path" d="M142 72H200V160H235"></path>
+                <path class="pcb-glow" d="M142 72H200V160H235"></path>
+                <path class="pcb-path" d="M492 72H420V170H365"></path>
+                <path class="pcb-glow fast" d="M492 72H420V170H365"></path>
+                <path class="pcb-path" d="M152 366H210V270H235"></path>
+                <path class="pcb-glow fast" d="M152 366H210V270H235"></path>
+                <path class="pcb-path" d="M470 302H420V250H365"></path>
+                <path class="pcb-glow" d="M470 302H420V250H365"></path>
+                <path class="pcb-path" d="M110 185H180V215H235"></path>
+                <path class="pcb-glow" d="M110 185H180V215H235"></path>
+                <path class="pcb-path" d="M455 380H420V330"></path>
+                <path class="pcb-path" d="M300 0V80"></path>
+                <path class="pcb-glow fast" d="M300 0V80"></path>
+                <circle cx="200" cy="72" r="5" fill="#ffc857"></circle>
+                <circle cx="420" cy="72" r="5" fill="#ffc857"></circle>
+                <circle cx="210" cy="366" r="5" fill="#ffc857"></circle>
+                <circle cx="420" cy="302" r="5" fill="#ffc857"></circle>
+              </svg>
+              <span class="pcb-label" style="top:118px;left:36px">U3</span>
+              <span class="pcb-label" style="top:118px;right:36px">U2</span>
+              <span class="pcb-label" style="bottom:98px;left:36px">J1</span>
+              <span class="pcb-label" style="bottom:86px;right:140px">TP_01</span>
+              <span class="pcb-label" style="top:230px;left:40px">PS1</span>
+              <span class="pcb-label" style="top:36%;left:50%;transform:translateX(-50%)">U1</span>
+              <span class="pcb-label" style="bottom:14px;right:150px">JTAG</span>
+
+              <button class="component comp-mcu active" type="button" data-skill="mcu"><span>ESP32<small>MCU · U1</small></span></button>
+              <button class="component comp-fpga" type="button" data-skill="fpga"><span>ARTIX-7<small>FPGA · U2</small></span></button>
+              <button class="component comp-sensor" type="button" data-skill="sensors"><span>SENSORS<small>ANALOG · U3</small></span></button>
+              <button class="component comp-header" type="button" data-skill="comms"><span>I²C · SPI · UART<small>HEADER · J1</small></span></button>
+              <button class="component comp-test" type="button" data-skill="test"><span>TP<small>TEST POINT</small></span></button>
+              <button class="component comp-connector" type="button" data-skill="pcb"><span>PCB LAYOUT<small>ALTIUM · KICAD</small></span></button>
+              <button class="component comp-power" type="button" data-skill="power"><span>PWR<small>CONTROL</small></span></button>
+            </div>
+
+            <aside class="bench-readout card vias reveal" id="bench-readout" aria-live="polite">
+              <div class="ref" id="bench-ref">U1 · MICROCONTROLLER</div>
+              <h3 id="bench-title">Microcontrollers and firmware</h3>
+              <p id="bench-text">Writing Embedded C for ESP32 and Arduino boards: reading sensors, timing, interrupts, relay control, LCD output and Wi-Fi dashboards. Also studied 8051, 8086 and the TMS320C50 DSP in coursework.</p>
+              <div class="skill-tags" id="bench-tags"></div>
+              <div class="skill-level" id="bench-levels"></div>
+              <div class="bench-hint">Levels: 1 = coursework only · 3 = used in a project · 5 = used in internship or product.</div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-board" id="projects">
+        <span class="silk tl">PRJ · 04 UNITS</span>
+        <span class="silk br">TESTED ✓</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">03 · Projects</span>
+            <h2>Four things I have<br />actually <span class="accent">built and tested.</span></h2>
+            <p>Each project shows the problem, what I built, and the result. The diagrams show how the signal moves through the system.</p>
+          </div>
+
+          <div class="projects-grid">
+            <article class="project-card featured card vias reveal">
+              <span class="project-index">PROJECT 01 · MAR–JUN 2026 · STARTUP PROJECT</span>
+              <span class="project-category">Embedded · Motor protection</span>
+              <h3>AquaGuardAI: smart protection for three-phase borewell motors</h3>
+
+              <div class="project-block"><b>Problem</b>Farm borewell pumps burn out because of phase loss, voltage swings, overload and running dry. Existing protection units are expensive or do not detect every fault.</div>
+              <div class="project-block"><b>What I built</b>An ESP32 unit that measures all three phase currents (3× ACS712) and the AC voltage (ZMPT101B), calculates RMS per phase, and trips the contactor when it detects phase loss, overload, over/under-voltage or dry run. An HC-SR04 ultrasonic sensor checks the water level. The unit auto-restarts when conditions are safe, locks out on repeated faults, shows status on a 16×2 I²C LCD with a buzzer, and sends data to a Wi-Fi dashboard with an offline hotspot fallback.</div>
+
+              <div class="flow" aria-label="Signal flow">
+                <span class="flow-node">415 V 3-phase supply</span><span class="flow-arrow"></span>
+                <span class="flow-node">ACS712 ×3 + ZMPT101B</span><span class="flow-arrow"></span>
+                <span class="flow-node hot">ESP32 RMS + fault logic</span><span class="flow-arrow"></span>
+                <span class="flow-node">Relay → contactor</span><span class="flow-arrow"></span>
+                <span class="flow-node">LCD · buzzer · Wi-Fi dashboard</span>
+              </div>
+
+              <div class="result-grid">
+                <div class="result-cell"><strong>100 ms to 3.5 s</strong><span>Fault detection time, depending on fault type</span></div>
+                <div class="result-cell"><strong>5 fault types</strong><span>Phase loss, overload, over-voltage, under-voltage, dry run</span></div>
+                <div class="result-cell"><strong>Works offline</strong><span>Hotspot fallback when there is no internet in the field</span></div>
+              </div>
+
+              <div class="project-bottom">
+                <div class="project-tech">
+                  <span class="tech-pill">ESP32</span><span class="tech-pill">Embedded C</span><span class="tech-pill">ACS712</span><span class="tech-pill">ZMPT101B</span><span class="tech-pill">HC-SR04</span><span class="tech-pill">I²C LCD</span><span class="tech-pill">Wi-Fi</span>
+                </div>
+                <div class="project-actions">
+                  <a class="button button-secondary button-small" href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">View source code</a>
+                  <a class="button button-secondary button-small" href="mailto:nanirudh01@gmail.com?subject=AquaGuardAI%20schematic%20and%20test%20results">Request schematic and test data</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card card vias reveal">
+              <span class="project-index">PROJECT 02 · SEP 2025–JAN 2026</span>
+              <span class="project-category">Wearable · Assistive tech</span>
+              <h3>Smart assistive equipment for children with ADHD and autism</h3>
+              <div class="project-block"><b>Problem</b>Children with ADHD and autism need learning tools that respond to their attention and stress levels, which ordinary classroom tools do not do.</div>
+              <div class="project-block"><b>What I built</b>A wearable ESP32 device that reads a pulse-rate sensor and a force sensor (FSR) over I²C and gives haptic vibration feedback. Alongside it, a smart stylus that monitors handwriting, plus speech-therapy and audio-video learning modules.</div>
+              <div class="flow">
+                <span class="flow-node">Pulse + FSR</span><span class="flow-arrow"></span>
+                <span class="flow-node hot">ESP32 (I²C)</span><span class="flow-arrow"></span>
+                <span class="flow-node">Haptic motor</span><span class="flow-arrow"></span>
+                <span class="flow-node">Learning app</span>
+              </div>
+              <div class="result-grid">
+                <div class="result-cell"><strong>3rd prize</strong><span>Department hackathon, 30+ teams</span></div>
+                <div class="result-cell"><strong>Patent filed</strong><span>For the concept</span></div>
+                <div class="result-cell"><strong>2 devices</strong><span>Wearable band and smart stylus</span></div>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech"><span class="tech-pill">ESP32</span><span class="tech-pill">Embedded C</span><span class="tech-pill">Pulse sensor</span><span class="tech-pill">FSR</span><span class="tech-pill">Haptics</span></div>
+                <div class="project-actions">
+                  <a class="button button-secondary button-small" href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">View source code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card card vias reveal">
+              <span class="project-index">PROJECT 03 · JAN–JUN 2026</span>
+              <span class="project-category">FPGA · Sensor processing</span>
+              <h3>FPGA soil nutrient analyser using a spectral sensor</h3>
+              <div class="project-block"><b>Problem</b>Lab soil tests are slow. Farmers need a quick on-the-spot reading of key nutrients.</div>
+              <div class="project-block"><b>What I built</b>A Verilog design on a Xilinx Artix-7 (XC7A35T) that reads 18 light channels from an AS7265x spectral sensor over I²C, smooths the data with a 5-tap Savitzky-Golay filter and estimates 5 soil nutrients with fixed-point (Q16.16) regression using the FPGA's DSP48E1 blocks.</div>
+              <div class="flow">
+                <span class="flow-node">AS7265x (I²C)</span><span class="flow-arrow"></span>
+                <span class="flow-node">SG filter</span><span class="flow-arrow"></span>
+                <span class="flow-node hot">Fixed-point regression</span><span class="flow-arrow"></span>
+                <span class="flow-node">5 nutrient values</span>
+              </div>
+              <div class="result-grid">
+                <div class="result-cell"><strong>847 μs</strong><span>Time per reading</span></div>
+                <div class="result-cell"><strong>14× faster</strong><span>Than the same maths on a Cortex-M4</span></div>
+                <div class="result-cell"><strong>Under 2 W</strong><span>Power draw</span></div>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech"><span class="tech-pill">Artix-7</span><span class="tech-pill">Verilog</span><span class="tech-pill">Vivado</span><span class="tech-pill">I²C</span><span class="tech-pill">Fixed-point DSP</span></div>
+                <div class="project-actions">
+                  <a class="button button-secondary button-small" href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">View source code</a>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card featured card vias reveal">
+              <span class="project-index">PROJECT 04 · JUN 2025–PRESENT</span>
+              <span class="project-category">Tooling · Python + Verilog</span>
+              <h3>ArithGen: describe a circuit in English, get Verilog out</h3>
+              <div class="project-block"><b>Problem</b>Writing small arithmetic blocks (adders, multipliers, counters) in Verilog by hand is repetitive and easy to get wrong for beginners.</div>
+              <div class="project-block"><b>What I built</b>A Python tool that uses a language model to read a plain-English description, pick out the operand types, bit widths and operation, and generate a synthesisable Verilog module ready for a Xilinx FPGA. No manual HDL needed for simple blocks.</div>
+              <div class="flow">
+                <span class="flow-node">"8-bit signed adder with carry"</span><span class="flow-arrow"></span>
+                <span class="flow-node hot">LLM parser (Python)</span><span class="flow-arrow"></span>
+                <span class="flow-node">Verilog template</span><span class="flow-arrow"></span>
+                <span class="flow-node">Vivado synthesis</span>
+              </div>
+              <div class="project-bottom">
+                <div class="project-tech"><span class="tech-pill">Python</span><span class="tech-pill">LLM</span><span class="tech-pill">Verilog</span><span class="tech-pill">Xilinx FPGA</span></div>
+                <div class="project-actions">
+                  <a class="button button-secondary button-small" href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">View source code</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <span class="silk tl">LA-01 · TIMELINE</span>
+        <span class="silk br">4 CH · 2025–2026</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">04 · Experience</span>
+            <h2>Where I have worked,<br />shown as a <span class="copper">logic analyser.</span></h2>
+            <p>Each channel is one role. Click a high pulse to read the details.</p>
+          </div>
+
+          <div class="analyser card reveal">
+            <div class="analyser-head"><span>Logic analyser · 4 channels</span><span>Sample: 1 month/div</span></div>
+            <div class="analyser-body">
+              <div class="analyser-inner">
+                <div class="time-axis">
+                  <span>CHANNEL</span><span>2025 H1</span><span>2025 H2</span><span>2026 H1</span><span>2026 H2</span>
+                </div>
+                <div class="channel">
+                  <div class="channel-name"><b>CH1</b> Vedsri IT Solutions</div>
+                  <div class="low" style="grid-column: 2 / 6"></div>
+                  <button class="pulse" type="button" data-panel="vedsri-panel" style="grid-column: 6 / 8" aria-label="Vedsri IT Solutions, May to June 2025"></button>
+                  <div class="low" style="grid-column: 8 / 26"></div>
+                </div>
+                <div class="channel">
+                  <div class="channel-name"><b>CH2</b> VLSI Club lead</div>
+                  <div class="low" style="grid-column: 2 / 8"></div>
+                  <button class="pulse" type="button" data-panel="vlsi-panel" style="grid-column: 8 / 26" aria-label="VLSI Club technical lead"></button>
+                </div>
+                <div class="channel">
+                  <div class="channel-name"><b>CH3</b> AquaGuardAI</div>
+                  <div class="low" style="grid-column: 2 / 16"></div>
+                  <button class="pulse active" type="button" data-panel="aquaguard-panel" style="grid-column: 16 / 26" aria-label="AquaGuardAI, March 2026 to present"></button>
+                </div>
+                <div class="channel">
+                  <div class="channel-name"><b>CH4</b> Seisou Labs</div>
+                  <div class="low" style="grid-column: 2 / 19"></div>
+                  <button class="pulse" type="button" data-panel="seisou-panel" style="grid-column: 19 / 21" aria-label="Seisou Labs, June to July 2026"></button>
+                  <div class="low" style="grid-column: 21 / 26"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="experience-content">
+            <article class="experience-panel card vias" id="seisou-panel">
+              <h3>Sensors and Controls Intern</h3>
+              <p class="company">Seisou Labs Private Limited · Bengaluru</p>
+              <div class="experience-meta"><span>June–July 2026</span><span>Sensors, controls, instrumentation, embedded systems</span></div>
+              <ul class="achievement-list">
+                <li>Owned the controls and sensor side of an ESP32-based cooling platform: firmware, testing and troubleshooting in the field.</li>
+                <li>Wrote and tested control logic for thermal comfort, condensation prevention and water-flow management.</li>
+                <li>Calibrated thermocouples, flow sensors and SSR relay modules.</li>
+                <li>Helped install and commission the system at client sites.</li>
+                <li>Maintained lab equipment and documentation; picked up PCB layout and board-level debugging.</li>
+              </ul>
+            </article>
+
+            <article class="experience-panel card vias" id="vedsri-panel">
+              <h3>Engineering Intern</h3>
+              <p class="company">Vedsri IT Solutions Pvt. Ltd. · Hyderabad</p>
+              <div class="experience-meta"><span>May–June 2025</span><span>Industrial temperature sensing</span></div>
+              <ul class="achievement-list">
+                <li>Worked at an ISO 9001-certified manufacturer of process-control instruments.</li>
+                <li>Studied how RTDs and thermocouples behave in real industrial conditions: accuracy, response and signal issues.</li>
+                <li>Helped engineers choose sensors for client jobs based on environment, temperature range and accuracy needs.</li>
+                <li>Compared RTD and thermocouple trade-offs for different deployments.</li>
+              </ul>
+            </article>
+
+            <article class="experience-panel card vias active" id="aquaguard-panel">
+              <h3>Co-Founder and Technical Lead</h3>
+              <p class="company">AquaGuardAI · HIVE Initiative, Anurag University</p>
+              <div class="experience-meta"><span>March 2026–Present</span><span>Hyderabad</span></div>
+              <ul class="achievement-list">
+                <li>Co-founded a student startup building an affordable protection unit for three-phase agricultural motors (India has more than 10 million pump sets).</li>
+                <li>Lead a four-member team across embedded hardware, research and field validation.</li>
+                <li>Designed the sensing circuit, fault-detection firmware, auto-restart and lockout logic, and the monitoring dashboard.</li>
+                <li>Designed for low cost, electrical safety and poor internet connectivity in rural areas.</li>
+              </ul>
+            </article>
+
+            <article class="experience-panel card vias" id="vlsi-panel">
+              <h3>Tech Lead, VLSI Club</h3>
+              <p class="company">IETE Student Chapter · Anurag University</p>
+              <div class="experience-meta"><span>Student activity</span></div>
+              <ul class="achievement-list">
+                <li>Organised VLSI and FPGA workshops for fellow students.</li>
+                <li>Attended IETE seminars on embedded systems and communication technologies.</li>
+                <li>Completed a PCB design and fabrication workshop with Physitech Electronics: schematic, placement, routing and board testing.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-board" id="bench">
+        <span class="silk tl">WIP · 3 ITEMS</span>
+        <span class="silk br">UPDATED DEC 2026</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">05 · Currently on the bench</span>
+            <h2>What I am working on<br /><span class="accent">right now.</span></h2>
+          </div>
+          <div class="bench-now">
+            <article class="bench-item card vias reveal">
+              <span class="st">In progress</span>
+              <h3>AquaGuardAI field unit, revision 2</h3>
+              <p>Moving the prototype from breadboard to a proper PCB in Altium, with better isolation for the 415 V sensing side.</p>
+              <div class="progress"><i style="--w: 60%"></i></div>
+            </article>
+            <article class="bench-item card vias reveal">
+              <span class="st">In progress</span>
+              <h3>ArithGen improvements</h3>
+              <p>Adding more arithmetic block types and automatic test benches so generated Verilog can be checked in simulation.</p>
+              <div class="progress"><i style="--w: 45%"></i></div>
+            </article>
+            <article class="bench-item card vias reveal">
+              <span class="st">Learning</span>
+              <h3>Altium Designer and KiCad</h3>
+              <p>Completed the Altium Education course in July 2026; now practising multi-layer layout, design-rule checks and manufacturing files.</p>
+              <div class="progress"><i style="--w: 50%"></i></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="credentials">
+        <span class="silk tl">EDU · CERT</span>
+        <span class="silk br">VERIFIED</span>
+        <div class="container">
+          <div class="section-heading reveal">
+            <span class="section-label">06 · Education and certifications</span>
+            <h2>Academic record and<br /><span class="copper">courses completed.</span></h2>
+          </div>
+          <div class="timeline-and-certs">
+            <article class="info-panel card vias reveal">
+              <div class="info-panel-title"><h3>Education</h3><span>EDU.LOG</span></div>
+              <div class="timeline-list">
+                <div class="timeline-entry">
+                  <strong>B.Tech, Electronics and Communication Engineering</strong>
+                  <span>Anurag University, Hyderabad · 2023–2027 (expected)</span>
+                  <p>CGPA: 8.54 / 10</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>Class XII (TSBIE)</strong>
+                  <span>Trividyaa Junior College · 2021–2023</span>
+                  <p>91%</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>Class X (SSLC)</strong>
+                  <span>The Secunderabad Public School · 2021</span>
+                  <p>77%</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="info-panel card vias reveal">
+              <div class="info-panel-title"><h3>Certifications and workshops</h3><span>CERT.LOG</span></div>
+              <div class="timeline-list">
+                <div class="timeline-entry">
+                  <strong>Altium Designer Course</strong>
+                  <span>Altium Education · July 2026</span>
+                  <p>Schematic capture, PCB layout and routing.</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>Simulink Onramp</strong>
+                  <span>MathWorks · Dec 2025–Jan 2026</span>
+                  <p>Model-based design and simulation.</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>MATLAB Onramp</strong>
+                  <span>MathWorks · Jan–Feb 2025</span>
+                  <p>MATLAB programming and data analysis.</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>Python Basics</strong>
+                  <span>Simplilearn · Jan–Feb 2026</span>
+                  <p>Core Python programming and scripting.</p>
+                </div>
+                <div class="timeline-entry">
+                  <strong>PCB Design and Fabrication Workshop</strong>
+                  <span>Physitech Electronics · Anurag University</span>
+                  <p>Schematic entry, component placement, routing, fabrication and board-level testing.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-board" id="contact">
+        <span class="silk tl">J2 · CONTACT</span>
+        <span class="silk br">READY</span>
+        <div class="container">
+          <div class="contact-board card vias reveal">
+            <span class="section-label">07 · Contact</span>
+            <h2>Looking for an electronics student who can <span class="accent">build and debug?</span></h2>
+            <p>
+              I am open to embedded firmware, electronics hardware, PCB design, sensor integration, industrial instrumentation and IoT internship or graduate opportunities.
+            </p>
+
+            <div class="contact-actions">
+              <a class="button button-primary" href="mailto:nanirudh01@gmail.com?subject=Engineering%20Opportunity%20for%20Nemani%20Anirudh&body=Hi%20Anirudh%2C%0A%0AI%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20an%20opportunity.">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg>
+                Email me
+              </a>
+              <a class="button button-secondary" href="tel:+916309357616">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3 5.2 2 2 0 0 1 5 3h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.6a2 2 0 0 1-.5 2.1L9 10.6a16 16 0 0 0 4.4 4.4l1.2-1.2a2 2 0 0 1 2.1-.5c.8.4 1.7.6 2.6.7a2 2 0 0 1 1.7 2Z"></path></svg>
+                Call me
+              </a>
+              <button class="button button-secondary" id="copy-email" type="button">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>
+                Copy email
+              </button>
+              <a class="button button-secondary" href="https://drive.google.com/file/d/1SN-zBetaDF66LiVOadL4uWx2d7rkYYKk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4 10 14"></path><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"></path></svg>
+                View résumé
+              </a>
+            </div>
+
+            <div class="contact-links">
+              <a href="https://linkedin.com/in/anirudhnss" target="_blank" rel="noopener noreferrer">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M8 11v5M8 8v.01M12 16v-5M12 13.5a2.5 2.5 0 0 1 5 0V16"></path></svg>
+                linkedin.com/in/anirudhnss
+              </a>
+              <a href="https://github.com/anirudhnss" target="_blank" rel="noopener noreferrer">
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7A5.5 5.5 0 0 0 19.3 4 5.1 5.1 0 0 0 19.2.5S18 0 15 2a13.4 13.4 0 0 0-7 0C5 0 3.8.5 3.8.5A5.1 5.1 0 0 0 3.7 4a5.5 5.5 0 0 0-1.5 3.8c0 5.4 3.5 6.6 6.8 7A4.8 4.8 0 0 0 8 18v4"></path></svg>
+                github.com/anirudhnss
+              </a>
+              <span>
+                <svg class="icon small-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"></path><circle cx="12" cy="10" r="2"></circle></svg>
+                Hyderabad, Telangana, India
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-row">
+        <p class="footer-status">© <span id="current-year"></span> Nemani Anirudh · Embedded electronics portfolio</p>
+        <div class="footer-links">
+          <a href="#home">Top</a>
+          <a href="https://drive.google.com/file/d/1SN-zBetaDF66LiVOadL4uWx2d7rkYYKk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Résumé</a>
+          <a href="mailto:nanirudh01@gmail.com">Email</a>
+        </div>
+      </div>
+    </footer>
   </div>
-</div></div>
 
-<!-- CERTIFICATIONS -->
-<div class="sec-wrap"><div id="certs" class="sec rv">
-  <div class="slabel">// 06. certifications</div>
-  <h2 class="stitle">Certifications</h2>
-  <div class="cert-grid">
-    <div class="certcard">
-      <div class="cname">MATLAB Onramp</div>
-      <div class="cissuer">MathWorks — Fundamentals of MATLAB programming and data analysis</div>
-      <div class="cdate">Jan 2025 – Feb 2025</div>
-    </div>
-    <div class="certcard">
-      <div class="cname">Simulink Onramp</div>
-      <div class="cissuer">MathWorks — Model-based design and Simulink simulation fundamentals</div>
-      <div class="cdate">Dec 2025 – Jan 2026</div>
-    </div>
-    <div class="certcard">
-      <div class="cname">Python Basics Certification</div>
-      <div class="cissuer">Simplilearn — Core Python programming and scripting</div>
-      <div class="cdate">Jan 2026 – Feb 2026</div>
-    </div>
-  </div>
-</div></div>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg>
+  </button>
 
-<!-- CONTACT -->
-<div class="sec-wrap"><div id="contact" class="sec rv">
-  <div class="ct-wrap">
-    <div class="slabel" style="text-align:center">// 07. contact</div>
-    <h2 class="stitle" style="display:block;text-align:center">Get In Touch</h2>
-    <p class="ct-sub" style="margin-top:1.5rem">Open to embedded systems, FPGA, and automotive embedded internships. Let's build something real.</p>
-    <div class="ct-links">
-      <a href="mailto:nanirudh01@gmail.com" class="ctlink"><span>✉</span> nanirudh01@gmail.com</a>
-      <a href="https://www.linkedin.com/in/anirudhnss/" target="_blank" class="ctlink"><span>🔗</span> LinkedIn Profile</a>
-      <a href="tel:+916309357616" class="ctlink"><span>📞</span> +91 6309357616</a>
-    </div>
-    <div class="cf">
-      <div class="fg" id="fg1"><label>// YOUR_NAME</label><input type="text" id="fn" placeholder="Enter your name"><div class="fe">Name is required.</div></div>
-      <div class="fg" id="fg2"><label>// YOUR_EMAIL</label><input type="email" id="fe" placeholder="Enter your email"><div class="fe">Valid email required.</div></div>
-      <div class="fg" id="fg3"><label>// MESSAGE</label><textarea id="fm" rows="4" placeholder="Your message..."></textarea><div class="fe">Message cannot be empty.</div></div>
-      <button class="btn-g" style="width:100%;justify-content:center;cursor:none" onclick="sendForm()">▶ Send Message</button>
-      <div class="fsuc" id="fsuc">✓ MESSAGE TRANSMITTED — I'll get back to you soon.</div>
-    </div>
-  </div>
-</div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">Email address copied.</div>
 
-<footer>
-  <p>Designed &amp; Built by <span>Nemani Anirudh</span> · ECE @ Anurag University · Hyderabad · <span>2025</span></p>
-</footer>
+  <script>
+    const body = document.body;
+    const header = document.getElementById("site-header");
+    const menuToggle = document.getElementById("menu-toggle");
+    const menuIcon = document.getElementById("menu-icon");
+    const navLinksContainer = document.getElementById("nav-links");
+    const navLinks = [...document.querySelectorAll(".nav-link")];
+    const backToTop = document.getElementById("back-to-top");
+    const copyEmailButton = document.getElementById("copy-email");
+    const toast = document.getElementById("toast");
+    const themeToggle = document.getElementById("theme-toggle");
 
-<script>
-// LOADER
-const msgs=['LOADING MODULES...','INITIALIZING FPGA CORES...','BOOTING FIRMWARE...','COMPILING RTL...','READY.'];
-let li=0;
-const lf=document.getElementById('lf'),lm=document.getElementById('lm');
-const lti=setInterval(()=>{
-  li++;
-  if(li<msgs.length) lm.textContent=msgs[li];
-  lf.style.width=(li/msgs.length*100)+'%';
-  if(li>=msgs.length){clearInterval(lti);setTimeout(()=>document.getElementById('loader').classList.add('off'),350);}
-},480);
+    document.getElementById("current-year").textContent = new Date().getFullYear();
 
-// CURSOR
-const cur=document.getElementById('cur'),cur2=document.getElementById('cur2');
-let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
-(function anim(){
-  cur.style.left=mx+'px';cur.style.top=my+'px';
-  rx+=(mx-rx)*.13;ry+=(my-ry)*.13;
-  cur2.style.left=rx+'px';cur2.style.top=ry+'px';
-  requestAnimationFrame(anim);
-})();
-document.querySelectorAll('a,button,.tag,.pcard,.ecard,.scard,.ctlink,.certcard').forEach(el=>{
-  el.addEventListener('mouseenter',()=>document.body.classList.add('big'));
-  el.addEventListener('mouseleave',()=>document.body.classList.remove('big'));
-});
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.remove("visible"), 2500);
+    }
 
-// NAV SCROLL + ACTIVE
-const nav=document.getElementById('nav');
-const secs=document.querySelectorAll('[id]');
-const nlinks=document.querySelectorAll('.nav-links a');
-window.addEventListener('scroll',()=>{
-  nav.classList.toggle('lit',scrollY>50);
-  let cur2s='';
-  secs.forEach(s=>{if(scrollY>=s.offsetTop-130)cur2s=s.id;});
-  nlinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur2s));
-});
+    const boot = document.getElementById("boot");
+    const bootLog = document.getElementById("boot-log");
+    const bootBar = document.getElementById("boot-bar");
+    const bootSkip = document.getElementById("boot-skip");
 
-// REVEAL
-const rvels=document.querySelectorAll('.rv');
-new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');}});
-},{threshold:0.08}).observe(...[...rvels].map(r=>{
-  new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show');});},{threshold:0.08}).observe(r);
-  return r;
-}));
+    const bootLines = [
+      { text: "[PWR] 3.3 V rail stable", cls: "ok" },
+      { text: "[MCU] ESP32 interface initialised", cls: "ok" },
+      { text: "[ADC] Sensor channels mapped: current, voltage, distance", cls: "ok" },
+      { text: "[PCB] Copper traces checked", cls: "ok" },
+      { text: "[UI] Oscilloscope, serial monitor and logic analyser ready", cls: "ok" },
+      { text: "[SYS] Portfolio ready", cls: "ok" }
+    ];
 
-// CIRCUIT CANVAS
-const cv=document.getElementById('cbg'),ctx=cv.getContext('2d');
-function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
-window.addEventListener('resize',rsz);
-const pts=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.28,vy:(Math.random()-.5)*.28}));
-(function draw(){
-  ctx.clearRect(0,0,cv.width,cv.height);
-  pts.forEach(p=>{
-    p.x+=p.vx;p.y+=p.vy;
-    if(p.x<0||p.x>cv.width)p.vx*=-1;
-    if(p.y<0||p.y>cv.height)p.vy*=-1;
-    pts.forEach((q,j)=>{
-      const dx=q.x-p.x,dy=q.y-p.y,d=Math.sqrt(dx*dx+dy*dy);
-      if(d<190){
-        ctx.globalAlpha=(1-d/190)*.55;
-        ctx.strokeStyle='#00ff88';ctx.lineWidth=.5;
-        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x,q.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+    function hideBoot() {
+      boot.classList.add("hidden");
+      body.classList.remove("booting");
+      sessionStorage.setItem("naBootSeen", "1");
+    }
+
+    function runBoot() {
+      if (sessionStorage.getItem("naBootSeen") === "1") {
+        hideBoot();
+        return;
+      }
+
+      bootLines.forEach((line, index) => {
+        setTimeout(() => {
+          const row = document.createElement("div");
+          row.className = line.cls;
+          row.innerHTML = '<span class="tag">' + line.text.slice(0, 5) + "</span>" + line.text.slice(5);
+          row.style.animationDelay = "0s";
+          bootLog.appendChild(row);
+          bootBar.style.width = Math.round(((index + 1) / bootLines.length) * 100) + "%";
+        }, index * 280);
+      });
+
+      setTimeout(hideBoot, bootLines.length * 280 + 700);
+    }
+
+    bootSkip.addEventListener("click", hideBoot);
+    runBoot();
+
+    if (localStorage.getItem("naTheme") === "amber") {
+      body.classList.add("theme-amber");
+    }
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("theme-amber");
+      localStorage.setItem("naTheme", body.classList.contains("theme-amber") ? "amber" : "green");
+      showToast(body.classList.contains("theme-amber") ? "Oscilloscope amber theme enabled." : "Solder-mask green theme enabled.");
+    });
+
+    const probeGlow = document.getElementById("probe-glow");
+
+    if (window.matchMedia("(pointer: fine)").matches) {
+      window.addEventListener("mousemove", (event) => {
+        probeGlow.style.opacity = "1";
+        probeGlow.style.transform = "translate(" + (event.clientX - 130) + "px," + (event.clientY - 130) + "px)";
+      }, { passive: true });
+    }
+
+    function setMenuState(open) {
+      navLinksContainer.classList.toggle("open", open);
+      body.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      menuIcon.innerHTML = open
+        ? '<path d="M6 6l12 12M18 6 6 18"></path>'
+        : '<path d="M4 7h16M4 12h16M4 17h16"></path>';
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenuState(!navLinksContainer.classList.contains("open"));
+    });
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", () => setMenuState(false));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (
+        navLinksContainer.classList.contains("open") &&
+        !navLinksContainer.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        setMenuState(false);
       }
     });
-    ctx.globalAlpha=.8;ctx.fillStyle='#00ff88';
-    ctx.beginPath();ctx.arc(p.x,p.y,1.4,0,Math.PI*2);ctx.fill();
-  });
-  ctx.globalAlpha=1;
-  requestAnimationFrame(draw);
-})();
 
-// WAVEFORM
-const wv=document.getElementById('wv');let wt=0;
-(function wdraw(){
-  wt+=.018;let s='';
-  for(let x=0;x<=1440;x+=5){
-    const y=36+Math.sin((x/75)+wt)*16+Math.sin((x/38)+wt*1.6)*7;
-    s+=x+','+y+' ';
-  }
-  wv.setAttribute('points',s);requestAnimationFrame(wdraw);
-})();
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenuState(false);
+    });
 
-// FORM
-function sendForm(){
-  const fn=document.getElementById('fn'),fe=document.getElementById('fe'),fm=document.getElementById('fm');
-  const re=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  document.getElementById('fg1').classList.toggle('err',!fn.value.trim());
-  document.getElementById('fg2').classList.toggle('err',!re.test(fe.value));
-  document.getElementById('fg3').classList.toggle('err',!fm.value.trim());
-  if(!fn.value.trim()||!re.test(fe.value)||!fm.value.trim())return;
-  document.getElementById('fsuc').style.display='block';
-  fn.value='';fe.value='';fm.value='';
-}
-</script>
+    const typedText = document.getElementById("typed-text");
+    const typedPhrases = [
+      "Embedded firmware on ESP32",
+      "Sensor integration and calibration",
+      "PCB design with Altium and KiCad",
+      "Industrial temperature sensing",
+      "FPGA projects using Verilog",
+      "IoT dashboards for hardware systems"
+    ];
+
+    let phraseIndex = 0;
+    let characterIndex = typedPhrases[0].length;
+    let deleting = true;
+
+    function animateTypedText() {
+      const phrase = typedPhrases[phraseIndex];
+
+      if (deleting) {
+        characterIndex--;
+        typedText.textContent = phrase.slice(0, characterIndex);
+
+        if (characterIndex === 0) {
+          deleting = false;
+          phraseIndex = (phraseIndex + 1) % typedPhrases.length;
+          setTimeout(animateTypedText, 350);
+          return;
+        }
+      } else {
+        characterIndex++;
+        typedText.textContent = typedPhrases[phraseIndex].slice(0, characterIndex);
+
+        if (characterIndex === typedPhrases[phraseIndex].length) {
+          deleting = true;
+          setTimeout(animateTypedText, 1450);
+          return;
+        }
+      }
+
+      setTimeout(animateTypedText, deleting ? 35 : 66);
+    }
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(animateTypedText, 1600);
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => {
+      revealObserver.observe(element);
+    });
+
+    const sections = [...document.querySelectorAll("main section[id]")];
+
+    function updateNavigation() {
+      const scrollPosition = window.scrollY + 155;
+      let currentSection = "home";
+
+      sections.forEach((section) => {
+        if (scrollPosition >= section.offsetTop) currentSection = section.id;
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + currentSection);
+      });
+
+      header.classList.toggle("scrolled", window.scrollY > 25);
+      backToTop.classList.toggle("visible", window.scrollY > 650);
+    }
+
+    window.addEventListener("scroll", updateNavigation, { passive: true });
+    updateNavigation();
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    copyEmailButton.addEventListener("click", async () => {
+      const email = "nanirudh01@gmail.com";
+
+      try {
+        await navigator.clipboard.writeText(email);
+        showToast("Email copied: " + email);
+      } catch (error) {
+        const temporaryInput = document.createElement("textarea");
+        temporaryInput.value = email;
+        temporaryInput.setAttribute("readonly", "");
+        temporaryInput.style.position = "fixed";
+        temporaryInput.style.opacity = "0";
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        document.execCommand("copy");
+        temporaryInput.remove();
+        showToast("Email copied: " + email);
+      }
+    });
+
+    const canvas = document.getElementById("scope-canvas");
+    const ctx = canvas.getContext("2d");
+    const scopeButtons = [...document.querySelectorAll(".scope-button")];
+    const scopeOverlay = document.getElementById("scope-overlay");
+    const roFreq = document.getElementById("ro-freq");
+    const roVpp = document.getElementById("ro-vpp");
+    const roDuty = document.getElementById("ro-duty");
+    const roDutyLabel = document.getElementById("ro-duty-label");
+
+    const signalModes = {
+      pwm: {
+        label: "PWM",
+        freq: "1.00 kHz",
+        vpp: "3.30 V",
+        duty: "50 %",
+        dutyLabel: "Duty cycle"
+      },
+      uart: {
+        label: "UART",
+        freq: "115.2 kbps",
+        vpp: "3.30 V",
+        duty: "8-N-1",
+        dutyLabel: "Frame"
+      },
+      spi: {
+        label: "SPI CLK",
+        freq: "400 kHz",
+        vpp: "3.30 V",
+        duty: "CPOL 0",
+        dutyLabel: "Mode"
+      },
+      mains: {
+        label: "3-PH AC",
+        freq: "50 Hz",
+        vpp: "415 V",
+        duty: "R-Y-B",
+        dutyLabel: "Phases"
+      },
+      noise: {
+        label: "SENSOR",
+        freq: "20 Hz",
+        vpp: "0.18 V",
+        duty: "Filtered",
+        dutyLabel: "Status"
+      }
+    };
+
+    let scopeMode = "pwm";
+    let scopeTime = 0;
+
+    function resizeCanvas() {
+      const ratio = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * ratio));
+      canvas.height = Math.max(1, Math.floor(rect.height * ratio));
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function yForSignal(mode, x, time, height) {
+      const middle = height / 2;
+      const amplitude = height * 0.28;
+
+      if (mode === "pwm") {
+        const phase = ((x + time * 160) % 90) / 90;
+        return phase < 0.5 ? middle - amplitude : middle + amplitude;
+      }
+
+      if (mode === "uart") {
+        const bits = [1, 0, 1, 0, 0, 1, 1, 0, 1, 1];
+        const index = Math.floor(((x + time * 100) % 300) / 30);
+        return bits[index % bits.length] ? middle - amplitude : middle + amplitude;
+      }
+
+      if (mode === "spi") {
+        const phase = ((x + time * 240) % 36) / 36;
+        return phase < 0.5 ? middle - amplitude * 0.8 : middle + amplitude * 0.8;
+      }
+
+      if (mode === "mains") {
+        return middle + Math.sin((x * 0.035) + time * 1.5) * amplitude;
+      }
+
+      const noise =
+        Math.sin(x * 0.09 + time * 3) * amplitude * 0.35 +
+        Math.sin(x * 0.31 + time * 9) * amplitude * 0.12;
+
+      return middle + noise;
+    }
+
+    function drawScope() {
+      const rect = canvas.getBoundingClientRect();
+      const width = rect.width;
+      const height = rect.height;
+
+      ctx.clearRect(0, 0, width, height);
+
+      ctx.lineWidth = 2;
+      ctx.strokeStyle =
+        getComputedStyle(document.body).getPropertyValue("--mint").trim() || "#70d6a8";
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.shadowBlur = 8;
+
+      ctx.beginPath();
+
+      for (let x = 0; x <= width; x += 2) {
+        const y = yForSignal(scopeMode, x, scopeTime, height);
+
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      if (scopeMode === "mains") {
+        ctx.strokeStyle = "rgba(255, 200, 87, 0.75)";
+        ctx.beginPath();
+
+        for (let x = 0; x <= width; x += 2) {
+          const y =
+            height / 2 +
+            Math.sin((x * 0.035) + scopeTime * 1.5 + 2.09) * height * 0.22;
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.stroke();
+
+        ctx.strokeStyle = "rgba(213, 121, 59, 0.75)";
+        ctx.beginPath();
+
+        for (let x = 0; x <= width; x += 2) {
+          const y =
+            height / 2 +
+            Math.sin((x * 0.035) + scopeTime * 1.5 + 4.18) * height * 0.22;
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+
+        ctx.stroke();
+      }
+
+      scopeTime += 0.025;
+      requestAnimationFrame(drawScope);
+    }
+
+    function setScopeMode(mode) {
+      scopeMode = mode;
+      const info = signalModes[mode];
+
+      scopeOverlay.innerHTML =
+        "CH1 <b>" + info.label + "</b> · " + info.freq + " · " + info.vpp;
+      roFreq.textContent = info.freq;
+      roVpp.textContent = info.vpp;
+      roDuty.textContent = info.duty;
+      roDutyLabel.textContent = info.dutyLabel;
+
+      scopeButtons.forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === mode);
+      });
+    }
+
+    scopeButtons.forEach((button) => {
+      button.addEventListener("click", () => setScopeMode(button.dataset.mode));
+    });
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    drawScope();
+
+    const serialBody = document.getElementById("serial-body");
+    const serialMessages = [
+      { cls: "lvl-info", text: "[INFO] Sampling R, Y, B phase currents..." },
+      { cls: "lvl-ok", text: "[OK] RMS window calculated" },
+      { cls: "lvl-info", text: "[INFO] Voltage channel stable: ZMPT101B" },
+      { cls: "lvl-warn", text: "[WARN] Dry-run pattern check started" },
+      { cls: "lvl-ok", text: "[OK] Water level sensor response received" },
+      { cls: "lvl-fault", text: "[FAULT] Phase imbalance detected in test mode" },
+      { cls: "lvl-action", text: "[ACTION] Relay output disabled · contactor safe" },
+      { cls: "lvl-ok", text: "[OK] Wi-Fi dashboard updated" }
+    ];
+
+    let serialIndex = 0;
+
+    function addSerialLine() {
+      const message = serialMessages[serialIndex % serialMessages.length];
+      const line = document.createElement("div");
+
+      line.className = message.cls;
+      line.textContent = message.text;
+      serialBody.appendChild(line);
+
+      while (serialBody.children.length > 5) {
+        serialBody.removeChild(serialBody.firstChild);
+      }
+
+      serialIndex++;
+    }
+
+    for (let i = 0; i < 5; i++) addSerialLine();
+    setInterval(addSerialLine, 1450);
+
+    const skillData = {
+      mcu: {
+        ref: "U1 · MICROCONTROLLER",
+        title: "Microcontrollers and firmware",
+        text: "Writing Embedded C for ESP32 and Arduino boards: reading sensors, timing, interrupts, relay control, LCD output and Wi-Fi dashboards. Also studied 8051, 8086 and the TMS320C50 DSP in coursework.",
+        tags: ["ESP32", "Arduino", "Embedded C", "Timers", "Relays", "LCD", "Wi-Fi"],
+        levels: [
+          ["ESP32", 80],
+          ["Embedded C", 75],
+          ["Arduino", 70],
+          ["8051 / 8086", 45]
+        ]
+      },
+      fpga: {
+        ref: "U2 · FPGA",
+        title: "FPGA basics and Verilog projects",
+        text: "Built FPGA projects using Verilog and Xilinx Vivado, including a fixed-point DSP pipeline for soil nutrient estimation. Comfortable with RTL design basics, simulation and synthesis reports.",
+        tags: ["Verilog", "Vivado", "Artix-7", "Zynq-7", "Fixed-point DSP", "Simulation"],
+        levels: [
+          ["Verilog", 60],
+          ["Vivado", 55],
+          ["Fixed-point DSP", 50],
+          ["FPGA bring-up", 35]
+        ]
+      },
+      sensors: {
+        ref: "U3 · SENSOR FRONT END",
+        title: "Sensor integration and calibration",
+        text: "Worked with current, AC voltage, ultrasonic, soil-moisture, temperature, humidity, pulse-rate and force sensors. At Seisou Labs, calibrated thermocouples and flow sensors for a cooling platform.",
+        tags: ["ACS712", "ZMPT101B", "HC-SR04", "Thermocouple", "RTD", "DHT22", "FSR"],
+        levels: [
+          ["Current / voltage sensing", 70],
+          ["Temperature sensors", 75],
+          ["Ultrasonic sensing", 70],
+          ["Signal calibration", 60]
+        ]
+      },
+      comms: {
+        ref: "J1 · COMMUNICATION HEADER",
+        title: "Communication protocols",
+        text: "Used I²C, SPI and UART in embedded projects. CAN is at basics level from coursework and self-study.",
+        tags: ["I²C", "SPI", "UART", "CAN basics", "Serial monitor", "LCD modules"],
+        levels: [
+          ["I²C", 75],
+          ["UART", 70],
+          ["SPI", 55],
+          ["CAN basics", 35]
+        ]
+      },
+      test: {
+        ref: "TP_01 · TEST POINT",
+        title: "Bench testing and debugging",
+        text: "Comfortable with multimeter and oscilloscope checks, board bring-up, wiring verification, sensor-output validation and field troubleshooting.",
+        tags: ["Oscilloscope", "Multimeter", "Board bring-up", "Debugging", "Documentation"],
+        levels: [
+          ["Multimeter", 75],
+          ["Oscilloscope", 65],
+          ["Board debugging", 60],
+          ["Field troubleshooting", 55]
+        ]
+      },
+      pcb: {
+        ref: "JTAG · PCB LAYOUT",
+        title: "PCB design and fabrication",
+        text: "Designed and fabricated a functional PCB during a workshop and gained layout and debugging experience during an internship. Currently improving my Altium and KiCad workflow.",
+        tags: ["Altium Designer", "KiCad", "Schematic", "Routing", "DRC", "Fabrication"],
+        levels: [
+          ["Schematic capture", 60],
+          ["PCB layout", 55],
+          ["Altium", 50],
+          ["KiCad", 45]
+        ]
+      },
+      power: {
+        ref: "PS1 · POWER AND CONTROL",
+        title: "Power, relays and motor control",
+        text: "Worked with SSR relay modules, contactor-based motor-protection logic and safety lockout in AquaGuardAI and Seisou Labs projects.",
+        tags: ["SSR relays", "Contactor logic", "Safety lockout", "Auto restart", "415 V sensing"],
+        levels: [
+          ["Relay control", 70],
+          ["Contactor logic", 60],
+          ["Motor protection", 65],
+          ["Power safety", 50]
+        ]
+      }
+    };
+
+    const components = [...document.querySelectorAll(".component")];
+    const benchRef = document.getElementById("bench-ref");
+    const benchTitle = document.getElementById("bench-title");
+    const benchText = document.getElementById("bench-text");
+    const benchTags = document.getElementById("bench-tags");
+    const benchLevels = document.getElementById("bench-levels");
+
+    function setSkill(skill) {
+      const data = skillData[skill];
+
+      benchRef.textContent = data.ref;
+      benchTitle.textContent = data.title;
+      benchText.textContent = data.text;
+
+      benchTags.innerHTML = data.tags
+        .map((tag) => '<span class="skill-tag">' + tag + "</span>")
+        .join("");
+
+      benchLevels.innerHTML = data.levels
+        .map(([name, value]) => {
+          return (
+            "<div><span>" +
+            name +
+            '</span><i style="--w:' +
+            value +
+            '%"></i><span>' +
+            Math.round(value / 20) +
+            "/5</span></div>"
+          );
+        })
+        .join("");
+
+      components.forEach((component) => {
+        component.classList.toggle("active", component.dataset.skill === skill);
+      });
+    }
+
+    components.forEach((component) => {
+      component.addEventListener("mouseenter", () => setSkill(component.dataset.skill));
+      component.addEventListener("focus", () => setSkill(component.dataset.skill));
+      component.addEventListener("click", () => setSkill(component.dataset.skill));
+    });
+
+    setSkill("mcu");
+
+    const pulses = [...document.querySelectorAll(".pulse")];
+    const experiencePanels = [...document.querySelectorAll(".experience-panel")];
+
+    function setExperience(panelId) {
+      pulses.forEach((pulse) => {
+        pulse.classList.toggle("active", pulse.dataset.panel === panelId);
+      });
+
+      experiencePanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.id === panelId);
+      });
+    }
+
+    pulses.forEach((pulse) => {
+      pulse.addEventListener("click", () => setExperience(pulse.dataset.panel));
+    });
+
+    const consoleElement = document.getElementById("scope-console");
+
+    if (
+      consoleElement &&
+      window.matchMedia("(pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      consoleElement.addEventListener("mousemove", (event) => {
+        const bounds = consoleElement.getBoundingClientRect();
+        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+        consoleElement.style.transform =
+          "perspective(1000px) rotateY(" +
+          x * 7 +
+          "deg) rotateX(" +
+          y * -6 +
+          "deg) translateY(-3px)";
+      });
+
+      consoleElement.addEventListener("mouseleave", () => {
+        consoleElement.style.transform =
+          "perspective(1000px) rotateY(-3deg) rotateX(1deg)";
+      });
+    }
+  </script>
 </body>
 </html>
